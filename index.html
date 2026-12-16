@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://miozzia-coder.github.io/truco-seguimiento/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
-<meta name="claude:search" content="Herramienta para la mesa de control de un torneo de truco de 21 equipos: sorteo de zonas, carga de resultados por fecha, tablas de posiciones calculadas solas, cuadro de octavos a la final, cronograma con reloj, reglamento y horario. Pantalla en negro, blanco y amarillo con pestañas de zonas, tablas y cuadro, y un buscador de jugadores.">
+<meta name="claude:search" content="Herramienta para la mesa de control de un torneo de truco de 22 equipos: sorteo de zonas, carga de resultados por fecha, tablas de posiciones calculadas solas, cuadro de octavos a la final, cronograma con reloj, reglamento y horario. Pantalla en negro, blanco y amarillo con pestañas de zonas, tablas y cuadro, y un buscador de jugadores.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -49,9 +49,9 @@ nav a.on{background:var(--y);color:#000}
 </style>
 <header>
 <div class="wrap">
-<p class="vol">▶ TORNEO DE TRUCO · IMS DAY 2026 · MESA DE CONTROL</p>
+<p class="vol">▶ TORNEO DE TRUCO · IMS 2026 · MESA DE CONTROL</p>
 <h1>Seguimiento del <span>torneo</span></h1>
-<div class="stats"><div><b id="stZ">0/42</b>partidos de zona</div><div><b id="stK">0/16</b>partidos de copa</div><div><b id="stN">—</b>ahora</div><div><b id="stR">—</b><span id="stRt">reloj del torneo</span></div></div>
+<div class="stats"><div><b id="stZ">0/44</b>partidos de zona</div><div><b id="stK">0/16</b>partidos de copa</div><div><b id="stN">—</b>ahora</div><div><b id="stR">—</b><span id="stRt">reloj del torneo</span></div></div>
 <nav><a href="#zonas" id="tz">Zonas y fechas</a><a href="#tablas" id="tt">Tablas</a><a href="#cuadro" id="tc">Cuadro</a><a href="#cronograma" id="tk">Cronograma</a><a href="#reglas" id="tr">Reglamento</a></nav>
 </div>
 </header>
@@ -121,12 +121,12 @@ h2{font-size:26px;line-height:1.1;margin:26px 0 12px;font-weight:800}
 </section>
 <section id="vr" hidden>
 <h2>Formato y horario</h2>
-<p>Juegan 21 equipos de 3. A la mañana hay 4 zonas: A, B y C de 5 equipos y D de 6. Todos juegan 4 partidos: en las zonas de 5 cada equipo descansa una fecha; en la zona D juegan todos en las fechas 1 a 4 (cada equipo enfrenta a 4 de sus 5 rivales) y descansan en la fecha 5. A la tarde hay una sola copa, desde octavos.</p>
+<p>Juegan 22 equipos de 3. A la mañana hay 4 zonas: A y B de 5 equipos, C y D de 6. Todos juegan 4 partidos: en las zonas de 5 cada equipo descansa una fecha; en las zonas C y D juegan todos en las fechas 1 a 4 (cada equipo enfrenta a 4 de sus 5 rivales) y descansan en la fecha 5. A la tarde hay una sola copa, desde octavos.</p>
 <div class="zcard"><div class="scroll"><table>
 <tr><th>Hora</th><th style="text-align:start">Qué pasa</th></tr>
 <tr><td>10:45</td><td class="n">Acreditación</td></tr>
 <tr><td>11:00</td><td class="n">Bienvenida y reglas</td></tr>
-<tr><td>11:10 a 12:56</td><td class="n">Fechas 1 a 5 de las zonas (11:10, 11:32, 11:54, 12:16 y 12:38). Cada zona juega en su mesa: A en la 1, B en la 2, C en la 3 y D en la 4 y la 5</td></tr>
+<tr><td>11:10 a 12:56</td><td class="n">Fechas 1 a 5 de las zonas (11:10, 11:32, 11:54, 12:16 y 12:38). Cada zona juega en sus mesas: A en la 1, B en la 2, C en la 3 y la 4, D en la 5 y la 6</td></tr>
 <tr><td>13:00 a 13:30</td><td class="n">Almuerzo. En la TV se muestran las tablas y los cruces de octavos</td></tr>
 <tr><td>13:30</td><td class="n">Octavos</td></tr>
 <tr><td>13:52</td><td class="n">Cuartos</td></tr>
@@ -135,7 +135,7 @@ h2{font-size:26px;line-height:1.1;margin:26px 0 12px;font-weight:800}
 <tr><td>15:20 a 15:30</td><td class="n">Premios y foto</td></tr>
 </table></div></div>
 <h2>Quiénes pasan a octavos</h2>
-<p>Pasan los 3 primeros de cada zona y los 4 mejores del resto: se comparan entre sí los equipos del 4.º puesto para abajo de todas las zonas. Quedan afuera 5 equipos.</p>
+<p>Pasan los 3 primeros de cada zona y los 4 mejores del resto: se comparan entre sí los equipos del 4.º puesto para abajo de todas las zonas. Quedan afuera 6 equipos.</p>
 <p>Para ordenar las tablas se mira, en este orden: partidos ganados, diferencia de puntos, puntos a favor, el resultado entre los empatados y, si siguen iguales, sorteo.</p>
 <p>Cruces de octavos: 1.º A contra el 4.º mejor del resto, 2.º D contra 3.º B, 1.º C contra el 2.º mejor del resto, 2.º B contra 3.º D, 1.º B contra el 3.º mejor del resto, 2.º C contra 3.º A, 1.º D contra el 1.º mejor del resto y 2.º A contra 3.º C. Nadie juega en octavos contra alguien de su propia zona: si coincide, el "mejor del resto" se cambia por el siguiente.</p>
 <h2>Reglas de juego</h2>
@@ -183,15 +183,15 @@ tr.out td{color:var(--soft);text-decoration:line-through}
 
 <script>
 {
-const E0={"1": ["DÍAZ, LUCAS CESAR", "INSAURRALDE, LUCAS IGNACIO", "JIMENEZ, PABLO GABRIEL"], "2": ["TUGAS, LUCAS DAMIÁN", "SPOSETTI, JUAN CRUZ", "ESTEVEZ, NICOLAS DAMIAN"], "3": ["PRIETO ZELAYA, DIEGO FERNANDO", "ZELAYA FLORENTIN, GUILLERMO GABRIEL", "RAMIREZ ROTELA, RAMÓN"], "4": ["DOVAL, NOLBERTO NATHANIEL", "DE OLIVEIRA CARDOZO, FRANCISCO AGUSTIN NATANAEL", "MANSILLA, MARIO VICTORINO"], "5": ["CEPEDA, GERMAN ARIEL", "DE ASSIS, ALEJANDRO JUNIOR", "ALFANO, CRISTIAN EMILIO MARCELO"], "6": ["ACOSTA VILLALBA, ANIBAL DAVID", "DIAZ OSORIO, JORGE", "DÍAZ OSORIO, FABIO EUGENIO"], "7": ["VERA, NICOLAS EMMANUEL", "ACOSTA MELGAREJO, HIRAM RENE", "QUINTANA SAMANIEGO, JULIO CESAR"], "8": ["MOSCARELLA, GASTON", "SWIECZEWSKI, TOMAS MARIA", "PRIETO ZELAYA, VICTOR RENE"], "9": ["AQUINO NUÑEZ, EZEQUIEL", "MONDRAGON, VICTOR EZEQUIEL", "BOGADO MEDINA, MIGUEL JEREMIAS"], "10": ["TONIZZO, CATERINA", "BONFIL, LUCILA", "ROMERO, FRANCISCO TADEO"], "11": ["LIMA, LAUTARO GABRIEL", "ZELAYA, LUIS GILBERTO", "VIQUE, ALVARO DANIEL"], "12": ["LARROZA AQUINO, LUIS ALBERTO", "BELÉN, LUCIANO DANIEL", "QUIROGA, FACUNDO RUBEN"], "13": ["PRIVITELLO, EZEQUIEL GERMAN", "CASTEL, LUCAS NAHUEL", "ALMIRON MARTINEZ, ENZO RICARDO"], "14": ["LUCERO, MATIAS AGUSTIN", "ROLON BENITEZ, EMANUEL GUADALUPE", "CAVIGLIONE D'AMICO, AGUSTIN"], "15": ["PRELATO, NICOLAS ESTEBAN", "RYSZEZUK, DEBORA", "GIMENEZ, FAVIO ADRIAN"], "16": ["GUERRERO, TOMAS", "SVERLOF, SANTIAGO", "GUERRERO, LUCAS"], "17": ["IGLESIAS, NELSON JOAQUIN (externo)", "IGLESIAS, MARCOS ANTONIO", "ALONSO, ADRIAN IGNACIO"], "18": ["DOS SANTOS, VICTOR ARTURO", "PRIETO ZELAYA, FRANCISCO FABIAN", "BENITEZ MARTINEZ, FREDYS RAMON"], "19": ["GARCÍA CAURURO, NIXON JUSTO", "DE OLIVEIRA GALLO, JOSE GERVACIO", "BIERA OLIVERA, IVAN EMANUEL"], "20": ["ALAIS, NICOLAS GUILLERMO", "ABBATTISTA POSSE, DIEGO", "LORENZO GONZALEZ, JAVIER IGNACIO"], "21": ["GUZMAN, DIEGO SEBASTIAN", "ORUE, EZEQUIEL", "ALCACER MACKINLAY, BAUTISTA"]};
+const E0={"1": ["DÍAZ, LUCAS CESAR", "INSAURRALDE, LUCAS IGNACIO", "JIMENEZ, PABLO GABRIEL"], "2": ["TUGAS, LUCAS DAMIÁN", "SPOSETTI, JUAN CRUZ", "ESTEVEZ, NICOLAS DAMIAN"], "3": ["PRIETO ZELAYA, DIEGO FERNANDO", "ZELAYA FLORENTIN, GUILLERMO GABRIEL", "RAMIREZ ROTELA, RAMÓN"], "4": ["DOVAL, NOLBERTO NATHANIEL", "DE OLIVEIRA CARDOZO, FRANCISCO AGUSTIN NATANAEL", "MANSILLA, MARIO VICTORINO"], "5": ["CEPEDA, GERMAN ARIEL", "DE ASSIS, ALEJANDRO JUNIOR", "ALFANO, CRISTIAN EMILIO MARCELO"], "6": ["ACOSTA VILLALBA, ANIBAL DAVID", "DIAZ OSORIO, JORGE", "DÍAZ OSORIO, FABIO EUGENIO"], "7": ["VERA, NICOLAS EMMANUEL", "ACOSTA MELGAREJO, HIRAM RENE", "QUINTANA SAMANIEGO, JULIO CESAR"], "8": ["MOSCARELLA, GASTON", "SWIECZEWSKI, TOMAS MARIA", "PRIETO ZELAYA, VICTOR RENE"], "9": ["AQUINO NUÑEZ, EZEQUIEL", "MONDRAGON, VICTOR EZEQUIEL", "BOGADO MEDINA, MIGUEL JEREMIAS"], "10": ["TONIZZO, CATERINA", "BONFIL, LUCILA", "ROMERO, FRANCISCO TADEO"], "11": ["LIMA, LAUTARO GABRIEL", "ZELAYA, LUIS GILBERTO", "VIQUE, ALVARO DANIEL"], "12": ["LARROZA AQUINO, LUIS ALBERTO", "BELÉN, LUCIANO DANIEL", "QUIROGA, FACUNDO RUBEN"], "13": ["PRIVITELLO, EZEQUIEL GERMAN", "CASTEL, LUCAS NAHUEL", "ALMIRON MARTINEZ, ENZO RICARDO"], "14": ["LUCERO, MATIAS AGUSTIN", "ROLON BENITEZ, EMANUEL GUADALUPE", "CAVIGLIONE D'AMICO, AGUSTIN"], "15": ["PRELATO, NICOLAS ESTEBAN", "RYSZEZUK, DEBORA", "GIMENEZ, FAVIO ADRIAN"], "16": ["GUERRERO, TOMAS", "SVERLOF, SANTIAGO", "GUERRERO, LUCAS"], "17": ["IGLESIAS, NELSON JOAQUIN (externo)", "IGLESIAS, MARCOS ANTONIO", "ALONSO, ADRIAN IGNACIO"], "18": ["DOS SANTOS, VICTOR ARTURO", "PRIETO ZELAYA, FRANCISCO FABIAN", "BENITEZ MARTINEZ, FREDYS RAMON"], "19": ["GARCÍA CAURURO, NIXON JUSTO", "DE OLIVEIRA GALLO, JOSE GERVACIO", "BIERA OLIVERA, IVAN EMANUEL"], "20": ["ALAIS, NICOLAS GUILLERMO", "ABBATTISTA POSSE, DIEGO", "LORENZO GONZALEZ, JAVIER IGNACIO"], "21": ["GUZMAN, DIEGO SEBASTIAN", "ORUE, EZEQUIEL", "ALCACER MACKINLAY, BAUTISTA"], "22": ["KESSLER, RAFAEL VILMAR", "PONCE, ARIEL SEBASTIAN", "GAONA, ARIEL"]};
 const tc=x=>x.toLowerCase().replace(/(^|[\s,'(-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace("(Externo)","(externo)");
 const E={};Object.keys(E0).forEach(k=>E[k]=E0[k].map(tc));
 const Z=["A","B","C","D"];
 const HORA=["11:10","11:32","11:54","12:16","12:38"];
 const F5=[[[0,1],[2,3]],[[0,2],[1,4]],[[0,3],[2,4]],[[0,4],[1,3]],[[1,2],[3,4]]],R5=[4,3,1,2,0];
 const F6=[[[0,5],[1,4],[2,3]],[[0,4],[5,3],[1,2]],[[0,3],[4,2],[5,1]],[[0,2],[3,1],[4,5]],[]];
-const MESA={A:["1A","1B"],B:["2A","2B"],C:["3A","3B"],D:["4A","4B","5A"]};
-const valid=()=>S.zonas&&Z.every(z=>Array.isArray(S.zonas[z]))&&Z.reduce((a,z)=>a+S.zonas[z].length,0)===21&&S.zonas.D.length===6;
+const MESA={A:["1A","1B"],B:["2A","2B"],C:["3A","3B","4A"],D:["5A","5B","6A"]};
+const valid=()=>S.zonas&&Z.every(z=>Array.isArray(S.zonas[z]))&&Z.reduce((a,z)=>a+S.zonas[z].length,0)===22&&S.zonas.C.length===6&&S.zonas.D.length===6;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 let S={zonas:null,res:{}},db=null,LS="truco26-seguimiento",pendingConfirm=false;
@@ -257,7 +257,7 @@ let selF=null,selR=null;
 function curF(){const ms=zoneMatches();for(let f=0;f<5;f++){if(ms.some(m=>m.f===f&&!done(m.id)))return f}return 4}
 function renderZ(){
   const v=$("vz");
-  if(!valid()){v.innerHTML=`<h2>Sorteo de zonas</h2>${S.zonas?'<p class="warn" style="display:inline-block;font-size:14px;padding:4px 8px">El sorteo guardado es del formato anterior, de 19 equipos. Hay que hacerlo de nuevo.</p>':""}<p>El sorteo arma 3 zonas de 5 equipos (A, B y C) y una de 6 (D) con los 21 equipos inscriptos.</p>${KEY?'<button class="btn y" id="draw">Sortear zonas</button>':'<p class="small">Para sortear, ingresá la clave de la organización arriba.</p>'}`;return;}
+  if(!valid()){v.innerHTML=`<h2>Sorteo de zonas</h2>${S.zonas?'<p class="warn" style="display:inline-block;font-size:14px;padding:4px 8px">El sorteo guardado es de cuando había 21 equipos. Hay que hacerlo de nuevo.</p>':""}<p>El sorteo arma 2 zonas de 5 equipos (A y B) y 2 de 6 (C y D) con los 22 equipos inscriptos.</p>${KEY?'<button class="btn y" id="draw">Sortear zonas</button>':'<p class="small">Para sortear, ingresá la clave de la organización arriba.</p>'}`;return;}
   const anyRes=Object.keys(S.res).length>0;const ms=zoneMatches();
   const f=selF??curF();
   let h=`<h2>Fechas</h2><div class="chips" role="tablist">${[0,1,2,3,4].map(i=>{const fm=ms.filter(m=>m.f===i);const ok=fm.every(m=>done(m.id));return `<button class="chip ${i===f?"on":""}" data-f="${i}" role="tab" aria-selected="${i===f}">Fecha ${i+1}<small>${HORA[i]}${ok?" · lista":""}</small></button>`}).join("")}</div>`;
@@ -265,9 +265,9 @@ function renderZ(){
   h+=`<div class="fecha"><p><span>Fecha ${f+1} · ${HORA[f]} hs</span><span>${nd}/${fm.length} cargados</span></p>`;
   h+=fm.map(m=>{const r=R(m.id);const tie=r&&Number.isInteger(r.a)&&r.a===r.b;const w=winner(m);
     return `<div class="mrow"><div class="mh"><span>Zona ${m.z}</span><span>Mesa ${m.mesa}</span></div><div class="mline"><span class="t1 ${w===m.a?"win":""}">${tfull(m.a)}</span>${scoreInputs(m.id,m.a,m.b)}<span class="t2 ${w===m.b?"win":""}">${tfull(m.b)}</span></div>${tie?'<div class="tiebox"><span class="warn">Empate: falta la mano extra</span></div>':""}</div>`}).join("");
-  const rests=Z.map(z=>{const t=S.zonas[z];if(t.length===5)return `Zona ${z}: ${tname(t[R5[f]])}`;return f===4?"Zona D: toda la zona":""}).filter(Boolean);
+  const rests=Z.map(z=>{const t=S.zonas[z];if(t.length===5)return `Zona ${z}: ${tname(t[R5[f]])}`;return f===4?`Zona ${z}: toda la zona`:""}).filter(Boolean);
   h+=`<div class="rest">Descansan: ${esc(rests.join(" · "))}</div></div>`;
-  h+=`<details class="zdet"><summary>Ver las zonas</summary><div class="zgrid">${Z.map((z,i)=>`<div class="zcard"><h3>Zona ${z}<span>${z==="D"?"Mesas 4 y 5":"Mesa "+(i+1)}</span></h3><ol>${S.zonas[z].map(n=>`<li>${tfull(n)}</li>`).join("")}</ol></div>`).join("")}</div>
+  h+=`<details class="zdet"><summary>Ver las zonas</summary><div class="zgrid">${Z.map((z,i)=>`<div class="zcard"><h3>Zona ${z}<span>${({A:"Mesa 1",B:"Mesa 2",C:"Mesas 3 y 4",D:"Mesas 5 y 6"})[z]}</span></h3><ol>${S.zonas[z].map(n=>`<li>${tfull(n)}</li>`).join("")}</ol></div>`).join("")}</div>
   <p class="small" style="margin-top:10px">El orden de cada zona es el del sorteo y define el fixture. ${anyRes?"El sorteo ya no se puede rehacer porque hay resultados cargados.":""}</p>
   ${(anyRes||!KEY)?"":`<button class="btn" id="redo">Rehacer sorteo</button><div id="confirm"><p style="margin:0 0 10px">¿Rehacer el sorteo? Se cambian todas las zonas.</p><button class="btn y" id="redoYes">Sí, rehacer</button> <button class="btn" id="redoNo">Cancelar</button></div>`}</details>`;
   const open=v.querySelector("details.zdet")?.open;
@@ -291,7 +291,7 @@ function kmHtml(m,cls=""){
 const ROUNDS=[["Octavos",["O1","O2","O3","O4","O5","O6","O7","O8"]],["Cuartos",["C1","C2","C3","C4"]],["Semis",["S1","S2"]],["Final",["F","T"]]];
 function renderC(){
   const v=$("vc");const {M,ready,proj}=cup();
-  let h=`<h2>Cuadro de la copa</h2><p class="small">${ready?"Cargá los resultados y el cuadro avanza solo.":"Los octavos se completan solos cuando estén cargados los 42 partidos de las zonas."}</p>`;
+  let h=`<h2>Cuadro de la copa</h2><p class="small">${ready?"Cargá los resultados y el cuadro avanza solo.":"Los octavos se completan solos cuando estén cargados los 44 partidos de las zonas."}</p>`;
   if(!ready&&valid()){h+=`<details class="zdet" style="margin-bottom:14px"><summary>Ver cómo quedarían los octavos con las tablas de ahora</summary><div style="padding:10px 0;font-size:14px;display:grid;gap:6px">${Object.entries(proj).map(([k,t])=>`<div><b>${k}</b> · ${tfull(t[0])} contra ${tfull(t[1])}</div>`).join("")}</div></details>`}
   const auto=Math.max(0,ROUNDS.findIndex(r=>r[1].some(k=>{const m=M["K"+k];return !(m.a&&m.b&&done(m.id))})));
   const ri=selR??auto;
@@ -301,7 +301,7 @@ function renderC(){
   const op=v.querySelector("details.zdet")?.open;v.innerHTML=h;if(op&&v.querySelector("details.zdet"))v.querySelector("details.zdet").open=true;
 }
 function stats(){
-  const ms=zoneMatches();$("stZ").textContent=`${ms.filter(m=>done(m.id)).length}/42`;
+  const ms=zoneMatches();$("stZ").textContent=`${ms.filter(m=>done(m.id)).length}/44`;
   const {M}=cup();const ks=Object.values(M);$("stK").textContent=`${ks.filter(m=>m.a&&m.b&&done(m.id)).length}/16`;
   let now="Sorteo";if(valid()){now="Copa";for(let f=0;f<5;f++){const fm=ms.filter(m=>m.f===f);if(fm.some(m=>!done(m.id))){now="Fecha "+(f+1);break}}
     if(now==="Copa"){const o=["KO1","KO2","KO3","KO4","KO5","KO6","KO7","KO8"].some(k=>!done(k))?"Octavos":["KC1","KC2","KC3","KC4"].some(k=>!done(k))?"Cuartos":["KS1","KS2"].some(k=>!done(k))?"Semis":!done("KF")?"Final":"Terminado";now=o}}
@@ -355,7 +355,7 @@ document.addEventListener("submit",e=>{if(e.target.id==="keyform"){e.preventDefa
 document.addEventListener("click",e=>{if(e.target.id==="keyout"){KEY="";try{localStorage.removeItem("truco26-clave")}catch(x){}renderKey();render()}});
 document.addEventListener("focusout",()=>setTimeout(()=>{if(pendingRender&&!typing()){pendingRender=false;render()}},50));
 function shuffle(){const a=Object.keys(E).map(Number);for(let i=a.length-1;i>0;i--){const r=new Uint32Array(1);crypto.getRandomValues(r);const j=r[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}
-  return {A:a.slice(0,5),B:a.slice(5,10),C:a.slice(10,15),D:a.slice(15)}}
+  return {A:a.slice(0,5),B:a.slice(5,10),C:a.slice(10,16),D:a.slice(16)}}
 
 document.addEventListener("click",e=>{const t=e.target;
   if(t.id==="draw")setZonas(shuffle());
@@ -372,15 +372,15 @@ $("q").addEventListener("input",search);
 const CRONO=[
 ["10:45","11:00","Acreditación","Cada equipo avisa en la mesa de control que llegó completo y se ubica en su mesa.","—","—"],
 ["11:00","11:10","Bienvenida y reglas","Presentación del torneo, reglas principales y premios.","—","—"],
-["11:10","11:28","Fecha 1 · juego","Aviso a las 11:25. Timbre final a las 11:28.","9","1 a 5"],
+["11:10","11:28","Fecha 1 · juego","Aviso a las 11:25. Timbre final a las 11:28.","10","1 a 6"],
 ["11:28","11:32","Fecha 1 · carga y cambio","Se cargan los resultados y los equipos pasan a su próximo partido.","—","—"],
-["11:32","11:50","Fecha 2 · juego","Aviso a las 11:47. Timbre final a las 11:50.","9","1 a 5"],
+["11:32","11:50","Fecha 2 · juego","Aviso a las 11:47. Timbre final a las 11:50.","10","1 a 6"],
 ["11:50","11:54","Fecha 2 · carga y cambio","Se cargan los resultados.","—","—"],
-["11:54","12:12","Fecha 3 · juego","Aviso a las 12:09. Timbre final a las 12:12.","9","1 a 5"],
+["11:54","12:12","Fecha 3 · juego","Aviso a las 12:09. Timbre final a las 12:12.","10","1 a 6"],
 ["12:12","12:16","Fecha 3 · carga y cambio","Se cargan los resultados.","—","—"],
-["12:16","12:34","Fecha 4 · juego","Aviso a las 12:31. Timbre final a las 12:34.","9","1 a 5"],
-["12:34","12:38","Fecha 4 · carga y cambio","Se cargan los resultados. La zona D termina sus 4 partidos.","—","—"],
-["12:38","12:56","Fecha 5 · juego","Juegan las zonas A, B y C. Aviso a las 12:53. Timbre final a las 12:56.","6","1 a 3"],
+["12:16","12:34","Fecha 4 · juego","Aviso a las 12:31. Timbre final a las 12:34.","10","1 a 6"],
+["12:34","12:38","Fecha 4 · carga y cambio","Se cargan los resultados. Las zonas C y D terminan sus 4 partidos.","—","—"],
+["12:38","12:56","Fecha 5 · juego","Juegan las zonas A y B. Aviso a las 12:53. Timbre final a las 12:56.","4","1 y 2"],
 ["12:56","13:00","Cierre de zonas","Se cargan los últimos resultados.","—","—"],
 ["13:00","13:30","Almuerzo","Se revisan las tablas y se resuelven los empates. A las 13:20 se muestra el cuadro de octavos en la TV.","—","—"],
 ["13:30","13:48","Octavos · juego","Aviso a las 13:45. Timbre final a las 13:48.","8","1 a 4"],
