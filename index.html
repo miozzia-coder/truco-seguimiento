@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seguimiento del torneo de truco</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Torneo de Truco IMS 2026">
+<meta property="og:description" content="Seguimiento en vivo: zonas, resultados, tablas y cuadro. Viernes 18/12, de 11 a 15:30.">
+<meta property="og:image" content="https://miozzia-coder.github.io/truco-seguimiento/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://miozzia-coder.github.io/truco-seguimiento/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<meta name="claude:search" content="Herramienta para la mesa de control de un torneo de truco de 21 equipos: sorteo de zonas, carga de resultados por fecha, tablas de posiciones calculadas solas, cuadro de octavos a la final, cronograma con reloj, reglamento y horario. Pantalla en negro, blanco y amarillo con pestañas de zonas, tablas y cuadro, y un buscador de jugadores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0d0d);--ink:light-dark(#000,#f2f2f2);--soft:light-dark(#4a4a4a,#bdbdbd);--line:light-dark(#000,#f2f2f2);--pan:light-dark(#f4f4f4,#1a1a1a);--y:#F4AF14}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;border-radius:0}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.scroll{overflow-x:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#000;color:#fff;border-bottom:6px solid var(--y)}
+header .wrap{padding-block:22px 0}
+.vol{margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--y)}
+h1{margin:4px 0 0;font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:800}
+h1 span{color:var(--y)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 18px;font-size:14px}
+.stats b{color:var(--y);font-size:20px;font-weight:800;margin-right:6px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:12px 18px;font-weight:700;font-size:15px;border:2px solid transparent;border-bottom:0}
+nav a.on{background:var(--y);color:#000}
+.find{display:flex;gap:8px;align-items:center;padding:14px 0;flex-wrap:wrap}
+.find input{flex:1 1 260px;font-size:16px;padding:10px 12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+#hits{display:grid;gap:8px}
+.hit{border:2px solid var(--line);padding:10px 12px;font-size:14px}
+.hit b{font-weight:700}
+</style>
+<header>
+<div class="wrap">
+<p class="vol">▶ TORNEO DE TRUCO · IMS DAY 2026 · MESA DE CONTROL</p>
+<h1>Seguimiento del <span>torneo</span></h1>
+<div class="stats"><div><b id="stZ">0/42</b>partidos de zona</div><div><b id="stK">0/16</b>partidos de copa</div><div><b id="stN">—</b>ahora</div><div><b id="stR">—</b><span id="stRt">reloj del torneo</span></div></div>
+<nav><a href="#zonas" id="tz">Zonas y fechas</a><a href="#tablas" id="tt">Tablas</a><a href="#cuadro" id="tc">Cuadro</a><a href="#cronograma" id="tk">Cronograma</a><a href="#reglas" id="tr">Reglamento</a></nav>
+</div>
+</header>
+<div class="wrap">
+<div id="keybar" style="padding:12px 0 0"></div>
+<div class="find"><label for="q" style="font-weight:700;font-size:14px">Buscar jugador o equipo</label><input id="q" type="search" placeholder="Ej.: Lucero o 14" autocomplete="off"></div>
+<div id="hits"></div>
+<p id="sync" style="font-size:13px;color:var(--soft);margin:4px 0 0"></p>
+</div>
+
+<style>
+main{padding:10px 0 60px}
+h2{font-size:26px;line-height:1.1;margin:26px 0 12px;font-weight:800}
+.btn{background:#000;color:#fff;border:2px solid #000;padding:10px 18px;font-weight:700;min-height:44px}
+.btn.y{background:var(--y);color:#000;border-color:var(--y)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:root[data-theme=dark] .btn:not(.y){background:#fff;color:#000;border-color:#fff}
+.zgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.zcard{border:2px solid var(--line)}
+.zcard h3{margin:0;background:#000;color:#fff;padding:8px 12px;font-size:16px;display:flex;justify-content:space-between}
+.zcard h3 span{color:var(--y)}
+.zcard ol{margin:0;padding:10px 12px 10px 34px;font-size:14px}
+.zcard li{margin:4px 0}
+.fecha{border:2px solid var(--line);margin:0 0 14px}
+.fecha>p{margin:0;padding:8px 12px;background:var(--pan);font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.mrow{padding:10px 12px;border-top:1px solid var(--line);font-size:15px}
+.mh{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--soft);margin-bottom:6px}
+.mline{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.mline .t1{text-align:end}
+.tiebox{text-align:center;margin-top:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.chip{flex:none;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;min-height:48px;font-weight:700;font-size:15px;text-align:start;line-height:1.2}
+.chip small{display:block;font-weight:400;font-size:12px}
+.chip.on{background:var(--y);border-color:var(--y);color:#000}
+.zdet{margin:18px 0}.zdet summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.sc{display:flex;gap:6px;align-items:center;justify-content:center}
+.sc input{width:56px;min-height:44px;font-size:18px;font-weight:700;text-align:center;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.win{font-weight:700}
+.warn{color:var(--ink);background:var(--y);padding:0 6px;font-size:12px;font-weight:700}
+.rest{padding:8px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+@media(max-width:600px){header .wrap{padding-top:14px}h1{font-size:28px}.vol{font-size:11px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:12px;margin:10px 0 12px}.stats b{display:block;font-size:17px}nav{flex-wrap:nowrap;overflow-x:auto}nav a{flex:none;padding:10px 14px;font-size:14px}h2{font-size:22px;margin-top:18px}.sc input{width:52px}.hm{display:none}.find{padding:10px 0}}
+.small{font-size:13px;color:var(--soft)}
+#confirm{border:2px solid var(--line);padding:14px;margin:12px 0;display:none}
+.eq{font-weight:700;border-bottom:2px dotted var(--y);cursor:help}
+.win .eq{background:var(--y);color:#000;padding:0 6px}
+#tip{position:fixed;z-index:50;background:#000;color:#fff;border:2px solid var(--y);padding:10px 14px;font-size:14px;line-height:1.5;max-width:min(92vw,380px);display:none;pointer-events:none}
+#tip b{color:var(--y);display:block;font-size:13px}
+</style>
+<div id="tip" role="tooltip"></div>
+<main class="wrap">
+<section id="vz"></section>
+<section id="vt" hidden></section>
+<section id="vc" hidden></section>
+<section id="vk" hidden>
+<h2>Cronograma del viernes</h2>
+<p>Cada partido dura <b>18 minutos de juego</b>. A los 15 minutos suena un aviso (quedan 3) y a los 18 el timbre final: se termina la mano que se está jugando y gana el que va arriba. Después hay <b>4 minutos</b> para cargar el resultado y cambiar de mesa. La gran final es la excepción: a 30 puntos con pica pica y 40 minutos de límite.</p>
+<div id="nowbox"></div>
+<div class="zcard"><div class="scroll"><table id="crono"></table></div></div>
+<h2>Qué hace la mesa de control</h2>
+<div class="zgrid">
+<div class="zcard"><h3>Antes de cada fecha</h3><p style="margin:0;padding:10px 12px;font-size:14px">Confirmar que cada mesa tiene sus dos partidos sentados y mazo. Tocar el timbre de inicio a la hora exacta.</p></div>
+<div class="zcard"><h3>Durante</h3><p style="margin:0;padding:10px 12px;font-size:14px">Aviso a los 15 minutos y timbre final a los 18. Los árbitros resuelven las dudas en la mesa.</p></div>
+<div class="zcard"><h3>En los 4 minutos de cambio</h3><p style="margin:0;padding:10px 12px;font-size:14px">Cargar los resultados en la pestaña Zonas y fechas. Si hay empate, se juega una mano más antes de cargar.</p></div>
+<div class="zcard"><h3>En el almuerzo</h3><p style="margin:0;padding:10px 12px;font-size:14px">Revisar las tablas, resolver por sorteo los empates que marque la página y mostrar el cuadro de octavos en la TV antes de las 13:20.</p></div>
+</div>
+</section>
+<section id="vr" hidden>
+<h2>Formato y horario</h2>
+<p>Juegan 21 equipos de 3. A la mañana hay 4 zonas: A, B y C de 5 equipos y D de 6. Todos juegan 4 partidos: en las zonas de 5 cada equipo descansa una fecha; en la zona D juegan todos en las fechas 1 a 4 (cada equipo enfrenta a 4 de sus 5 rivales) y descansan en la fecha 5. A la tarde hay una sola copa, desde octavos.</p>
+<div class="zcard"><div class="scroll"><table>
+<tr><th>Hora</th><th style="text-align:start">Qué pasa</th></tr>
+<tr><td>10:45</td><td class="n">Acreditación</td></tr>
+<tr><td>11:00</td><td class="n">Bienvenida y reglas</td></tr>
+<tr><td>11:10 a 12:56</td><td class="n">Fechas 1 a 5 de las zonas (11:10, 11:32, 11:54, 12:16 y 12:38). Cada zona juega en su mesa: A en la 1, B en la 2, C en la 3 y D en la 4 y la 5</td></tr>
+<tr><td>13:00 a 13:30</td><td class="n">Almuerzo. En la TV se muestran las tablas y los cruces de octavos</td></tr>
+<tr><td>13:30</td><td class="n">Octavos</td></tr>
+<tr><td>13:52</td><td class="n">Cuartos</td></tr>
+<tr><td>14:14</td><td class="n">Semis</td></tr>
+<tr><td>14:40 a 15:20</td><td class="n">Gran final en la mesa 1 y partido por el 3.º puesto en la mesa 2</td></tr>
+<tr><td>15:20 a 15:30</td><td class="n">Premios y foto</td></tr>
+</table></div></div>
+<h2>Quiénes pasan a octavos</h2>
+<p>Pasan los 3 primeros de cada zona y los 4 mejores del resto: se comparan entre sí los equipos del 4.º puesto para abajo de todas las zonas. Quedan afuera 5 equipos.</p>
+<p>Para ordenar las tablas se mira, en este orden: partidos ganados, diferencia de puntos, puntos a favor, el resultado entre los empatados y, si siguen iguales, sorteo.</p>
+<p>Cruces de octavos: 1.º A contra el 4.º mejor del resto, 2.º D contra 3.º B, 1.º C contra el 2.º mejor del resto, 2.º B contra 3.º D, 1.º B contra el 3.º mejor del resto, 2.º C contra 3.º A, 1.º D contra el 1.º mejor del resto y 2.º A contra 3.º C. Nadie juega en octavos contra alguien de su propia zona: si coincide, el "mejor del resto" se cambia por el siguiente.</p>
+<h2>Reglas de juego</h2>
+<div class="zgrid">
+<div class="zcard"><h3>01. Equipos</h3><p style="margin:0;padding:10px 12px;font-size:14px">Se juega de a 6, tres contra tres. En los bancos se sientan alternados: A·B·A frente a B·A·B.</p></div>
+<div class="zcard"><h3>02. Cartas</h3><p style="margin:0;padding:10px 12px;font-size:14px">Mazo español de 40 cartas, sin 8, 9 ni comodines. El árbitro sortea quién da primero.</p></div>
+<div class="zcard"><h3>03. Puntaje</h3><p style="margin:0;padding:10px 12px;font-size:14px">Zonas, octavos, cuartos, semis y 3.º puesto: a 15 puntos, sin buenas ni malas y sin pica pica.</p></div>
+<div class="zcard"><h3>04. Tiempo</h3><p style="margin:0;padding:10px 12px;font-size:14px">18 minutos por partido. Cuando suena el timbre se termina la mano en juego y gana el que va arriba. Si hay empate, se juega una mano más.</p></div>
+<div class="zcard"><h3>05. Gran final</h3><p style="margin:0;padding:10px 12px;font-size:14px">A 30 puntos, en malas y buenas, con pica pica entre los 5 y los 25 puntos, alternando una mano redonda y una de pica pica. Tiene 40 minutos de límite y árbitro exclusivo.</p></div>
+<div class="zcard"><h3>06. Flor y señas</h3><p style="margin:0;padding:10px 12px;font-size:14px">Se juega sin flor. Valen las señas de siempre; las cartas no se muestran ni se dicen en voz alta.</p></div>
+<div class="zcard"><h3>07. Puntualidad</h3><p style="margin:0;padding:10px 12px;font-size:14px">Hay 5 minutos de tolerancia después del timbre. Si el equipo no está completo, pierde por W.O. y se carga 15 a 0.</p></div>
+<div class="zcard"><h3>08. Reemplazos</h3><p style="margin:0;padding:10px 12px;font-size:14px">Solo por alguien de la nómina que no juegue en otro equipo, avisando antes en la mesa de control. Nunca en medio de un partido.</p></div>
+<div class="zcard"><h3>09. Resultados</h3><p style="margin:0;padding:10px 12px;font-size:14px">Al terminar, un jugador de cada equipo lleva el resultado a la mesa de control, que lo carga en esta página.</p></div>
+<div class="zcard"><h3>10. Árbitros</h3><p style="margin:0;padding:10px 12px;font-size:14px">Lo que decide el árbitro no se discute. La mala conducta puede descalificar al equipo.</p></div>
+</div>
+<h2>Premios</h2>
+<div class="zcard"><div class="scroll"><table>
+<tr><th>Puesto</th><th style="text-align:start">Premio</th></tr>
+<tr><td>01.</td><td class="n">$1.500.000</td></tr>
+<tr><td>02.</td><td class="n">$900.000</td></tr>
+<tr><td>03.</td><td class="n">Una botella de champagne para cada uno</td></tr>
+<tr><td>04.</td><td class="n">Un pack de 6 latas de cerveza para cada uno</td></tr>
+</table></div></div>
+</section>
+</main>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center}
+th{background:#000;color:#fff;font-weight:700;font-size:12px}
+td.n{text-align:start}
+tr.q td:first-child{box-shadow:inset 6px 0 0 var(--y)}
+tr.out td{color:var(--soft);text-decoration:line-through}
+.tag{font-size:11px;font-weight:700;padding:1px 6px;background:var(--y);color:#000;margin-left:6px;text-decoration:none;display:inline-block}
+.km{border:2px solid var(--line);font-size:13px}
+.km .h{background:#000;color:#fff;padding:5px 10px;display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.km .h span:first-child{color:var(--y)}
+.km .tm{display:grid;grid-template-columns:minmax(0,1fr) 60px;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid var(--line)}
+.km .tm input{width:56px;min-height:40px;font-size:17px;font-weight:700;text-align:center;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.km .nm small{display:block;color:var(--soft);font-size:11px}
+.km.final{border-color:var(--y);border-width:3px}
+.km.final .h{background:var(--y);color:#000}.km.final .h span:first-child{color:#000}
+.champ{background:var(--y);color:#000;padding:16px;font-weight:800;font-size:20px;margin-top:14px}
+</style>
+
+<script>
+{
+const E0={"1": ["DÍAZ, LUCAS CESAR", "INSAURRALDE, LUCAS IGNACIO", "JIMENEZ, PABLO GABRIEL"], "2": ["TUGAS, LUCAS DAMIÁN", "SPOSETTI, JUAN CRUZ", "ESTEVEZ, NICOLAS DAMIAN"], "3": ["PRIETO ZELAYA, DIEGO FERNANDO", "ZELAYA FLORENTIN, GUILLERMO GABRIEL", "RAMIREZ ROTELA, RAMÓN"], "4": ["DOVAL, NOLBERTO NATHANIEL", "DE OLIVEIRA CARDOZO, FRANCISCO AGUSTIN NATANAEL", "MANSILLA, MARIO VICTORINO"], "5": ["CEPEDA, GERMAN ARIEL", "DE ASSIS, ALEJANDRO JUNIOR", "ALFANO, CRISTIAN EMILIO MARCELO"], "6": ["ACOSTA VILLALBA, ANIBAL DAVID", "DIAZ OSORIO, JORGE", "DÍAZ OSORIO, FABIO EUGENIO"], "7": ["VERA, NICOLAS EMMANUEL", "ACOSTA MELGAREJO, HIRAM RENE", "QUINTANA SAMANIEGO, JULIO CESAR"], "8": ["MOSCARELLA, GASTON", "SWIECZEWSKI, TOMAS MARIA", "PRIETO ZELAYA, VICTOR RENE"], "9": ["AQUINO NUÑEZ, EZEQUIEL", "MONDRAGON, VICTOR EZEQUIEL", "BOGADO MEDINA, MIGUEL JEREMIAS"], "10": ["TONIZZO, CATERINA", "BONFIL, LUCILA", "ROMERO, FRANCISCO TADEO"], "11": ["LIMA, LAUTARO GABRIEL", "ZELAYA, LUIS GILBERTO", "VIQUE, ALVARO DANIEL"], "12": ["LARROZA AQUINO, LUIS ALBERTO", "BELÉN, LUCIANO DANIEL", "QUIROGA, FACUNDO RUBEN"], "13": ["PRIVITELLO, EZEQUIEL GERMAN", "CASTEL, LUCAS NAHUEL", "ALMIRON MARTINEZ, ENZO RICARDO"], "14": ["LUCERO, MATIAS AGUSTIN", "ROLON BENITEZ, EMANUEL GUADALUPE", "CAVIGLIONE D'AMICO, AGUSTIN"], "15": ["PRELATO, NICOLAS ESTEBAN", "RYSZEZUK, DEBORA", "GIMENEZ, FAVIO ADRIAN"], "16": ["GUERRERO, TOMAS", "SVERLOF, SANTIAGO", "GUERRERO, LUCAS"], "17": ["IGLESIAS, NELSON JOAQUIN (externo)", "IGLESIAS, MARCOS ANTONIO", "ALONSO, ADRIAN IGNACIO"], "18": ["DOS SANTOS, VICTOR ARTURO", "PRIETO ZELAYA, FRANCISCO FABIAN", "BENITEZ MARTINEZ, FREDYS RAMON"], "19": ["GARCÍA CAURURO, NIXON JUSTO", "DE OLIVEIRA GALLO, JOSE GERVACIO", "BIERA OLIVERA, IVAN EMANUEL"], "20": ["ALAIS, NICOLAS GUILLERMO", "ABBATTISTA POSSE, DIEGO", "LORENZO GONZALEZ, JAVIER IGNACIO"], "21": ["GUZMAN, DIEGO SEBASTIAN", "ORUE, EZEQUIEL", "ALCACER MACKINLAY, BAUTISTA"]};
+const tc=x=>x.toLowerCase().replace(/(^|[\s,'(-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace("(Externo)","(externo)");
+const E={};Object.keys(E0).forEach(k=>E[k]=E0[k].map(tc));
+const Z=["A","B","C","D"];
+const HORA=["11:10","11:32","11:54","12:16","12:38"];
+const F5=[[[0,1],[2,3]],[[0,2],[1,4]],[[0,3],[2,4]],[[0,4],[1,3]],[[1,2],[3,4]]],R5=[4,3,1,2,0];
+const F6=[[[0,5],[1,4],[2,3]],[[0,4],[5,3],[1,2]],[[0,3],[4,2],[5,1]],[[0,2],[3,1],[4,5]],[]];
+const MESA={A:["1A","1B"],B:["2A","2B"],C:["3A","3B"],D:["4A","4B","5A"]};
+const valid=()=>S.zonas&&Z.every(z=>Array.isArray(S.zonas[z]))&&Z.reduce((a,z)=>a+S.zonas[z].length,0)===21&&S.zonas.D.length===6;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let S={zonas:null,res:{}},db=null,LS="truco26-seguimiento",pendingConfirm=false;
+
+const tname=n=>n?("Equipo "+n):"";
+const tfull=n=>n?`<span class="eq" tabindex="0" data-n="${n}">${tname(n)}</span>`:"";
+
+function zoneMatches(){
+  const out=[];if(!valid())return out;
+  Z.forEach(z=>{const t=S.zonas[z];const F=t.length===5?F5:F6;
+    F.forEach((pairs,f)=>pairs.forEach((p,k)=>out.push({id:`Z${z}${f+1}${k+1}`,z,f,mesa:MESA[z][k],a:t[p[0]],b:t[p[1]]})));});
+  return out;
+}
+const R=id=>S.res[id];
+const done=id=>{const r=R(id);return r&&Number.isInteger(r.a)&&Number.isInteger(r.b)&&r.a!==r.b};
+const winner=(m)=>{const r=R(m.id);if(!m.a||!m.b||!done(m.id))return null;return r.a>r.b?m.a:m.b};
+const loser=(m)=>{const w=winner(m);return w?(w===m.a?m.b:m.a):null};
+
+function table(z){
+  const t=S.zonas[z];const st={};t.forEach(n=>st[n]={n,pj:0,pg:0,pf:0,pc:0});
+  zoneMatches().filter(m=>m.z===z&&done(m.id)).forEach(m=>{const r=R(m.id);const A=st[m.a],B=st[m.b];A.pj++;B.pj++;A.pf+=r.a;A.pc+=r.b;B.pf+=r.b;B.pc+=r.a;(r.a>r.b?A:B).pg++;});
+  const h2h=(x,y)=>{let s=0;zoneMatches().filter(m=>m.z===z&&done(m.id)&&((m.a===x&&m.b===y)||(m.a===y&&m.b===x))).forEach(m=>{s+=winner(m)===x?1:-1});return s};
+  const arr=Object.values(st);
+  arr.sort((p,q)=>q.pg-p.pg||(q.pf-q.pc)-(p.pf-p.pc)||q.pf-p.pf||-h2h(p.n,q.n)||0);
+  arr.forEach((r,i)=>{const nx=arr[i+1];r.tie=nx&&nx.pg===r.pg&&nx.pf-nx.pc===r.pf-r.pc&&nx.pf===r.pf&&h2h(r.n,nx.n)===0&&r.pj>0;});
+  return arr;
+}
+const zoneDone=()=>{const ms=zoneMatches();return ms.length>0&&ms.every(m=>done(m.id))};
+function resto(){
+  const arr=[];Z.forEach(z=>{const tb=table(z);tb.slice(3).forEach((r,i)=>arr.push({...r,z,pos:i+4}))});
+  arr.sort((p,q)=>q.pg-p.pg||(q.pf-q.pc)-(p.pf-p.pc)||q.pf-p.pf);return arr;
+}
+function perms(a){if(a.length<2)return[a];return a.flatMap((x,i)=>perms(a.filter((_,j)=>j!==i)).map(p=>[x,...p]))}
+function cupTeams(){
+  const pos={};Z.forEach(z=>pos[z]=table(z).map(r=>r.n));
+  const zoneOf=n=>Z.find(z=>S.zonas[z].includes(n));
+  const rs=resto().slice(0,4).map(r=>r.n);
+  const slots=[["A",3],["C",1],["B",2],["D",0]];
+  let best=null;
+  perms([0,1,2,3]).forEach(p=>{const ok=slots.every((s,i)=>zoneOf(rs[p[i]])!==s[0]);if(!ok)return;const sc=slots.filter((s,i)=>p[i]!==s[1]).length;if(!best||sc<best.sc)best={p,sc}});
+  const pick=best?best.p:slots.map(s=>s[1]);
+  const Rk=i=>rs[pick[i]];
+  return {O1:[pos.A[0],Rk(0)],O2:[pos.D[1],pos.B[2]],O3:[pos.C[0],Rk(1)],O4:[pos.B[1],pos.D[2]],O5:[pos.B[0],Rk(2)],O6:[pos.C[1],pos.A[2]],O7:[pos.D[0],Rk(3)],O8:[pos.A[1],pos.C[2]]};
+}
+const LBL={O1:["1.º A","Mejor del resto 4"],O2:["2.º D","3.º B"],O3:["1.º C","Mejor del resto 2"],O4:["2.º B","3.º D"],O5:["1.º B","Mejor del resto 3"],O6:["2.º C","3.º A"],O7:["1.º D","Mejor del resto 1"],O8:["2.º A","3.º C"]};
+function cup(){
+  const ready=valid()&&zoneDone();const ct=valid()?cupTeams():{};
+  const M={};const mk=(id,a,b,la,lb,hora,mesa)=>M[id]={id,a,b,la,lb,hora,mesa};
+  ["O1","O2","O3","O4","O5","O6","O7","O8"].forEach((k,i)=>mk("K"+k,ready?ct[k][0]:null,ready?ct[k][1]:null,LBL[k][0],LBL[k][1],"13:30",`${Math.floor(i/2)+1}${i%2?"B":"A"}`));
+  const W=k=>winner(M[k]),L=k=>loser(M[k]);
+  [["C1","O1","O2"],["C2","O3","O4"],["C3","O5","O6"],["C4","O7","O8"]].forEach(([c,x,y],i)=>mk("K"+c,W("K"+x),W("K"+y),"Ganador "+x,"Ganador "+y,"13:52",`${Math.floor(i/2)+1}${i%2?"B":"A"}`));
+  [["S1","C1","C2"],["S2","C3","C4"]].forEach(([s,x,y],i)=>mk("K"+s,W("K"+x),W("K"+y),"Ganador "+x,"Ganador "+y,"14:14",`1${i?"B":"A"}`));
+  mk("KF",W("KS1"),W("KS2"),"Ganador S1","Ganador S2","14:40","1");
+  mk("KT",L("KS1"),L("KS2"),"Perdedor S1","Perdedor S2","14:40","2");
+  return {M,ready,proj:valid()?ct:{}};
+}
+
+function scoreInputs(id,a,b,lock){
+  const r=R(id)||{};const dis=(lock||!KEY)?"disabled":"";
+  return `<div class="sc"><input inputmode="numeric" aria-label="Puntos ${esc(tname(a))}" data-id="${id}" data-s="a" value="${r.a??""}" ${dis}><span>–</span><input inputmode="numeric" aria-label="Puntos ${esc(tname(b))}" data-id="${id}" data-s="b" value="${r.b??""}" ${dis}></div>`;
+}
+let selF=null,selR=null;
+function curF(){const ms=zoneMatches();for(let f=0;f<5;f++){if(ms.some(m=>m.f===f&&!done(m.id)))return f}return 4}
+function renderZ(){
+  const v=$("vz");
+  if(!valid()){v.innerHTML=`<h2>Sorteo de zonas</h2>${S.zonas?'<p class="warn" style="display:inline-block;font-size:14px;padding:4px 8px">El sorteo guardado es del formato anterior, de 19 equipos. Hay que hacerlo de nuevo.</p>':""}<p>El sorteo arma 3 zonas de 5 equipos (A, B y C) y una de 6 (D) con los 21 equipos inscriptos.</p>${KEY?'<button class="btn y" id="draw">Sortear zonas</button>':'<p class="small">Para sortear, ingresá la clave de la organización arriba.</p>'}`;return;}
+  const anyRes=Object.keys(S.res).length>0;const ms=zoneMatches();
+  const f=selF??curF();
+  let h=`<h2>Fechas</h2><div class="chips" role="tablist">${[0,1,2,3,4].map(i=>{const fm=ms.filter(m=>m.f===i);const ok=fm.every(m=>done(m.id));return `<button class="chip ${i===f?"on":""}" data-f="${i}" role="tab" aria-selected="${i===f}">Fecha ${i+1}<small>${HORA[i]}${ok?" · lista":""}</small></button>`}).join("")}</div>`;
+  const fm=ms.filter(m=>m.f===f);const nd=fm.filter(m=>done(m.id)).length;
+  h+=`<div class="fecha"><p><span>Fecha ${f+1} · ${HORA[f]} hs</span><span>${nd}/${fm.length} cargados</span></p>`;
+  h+=fm.map(m=>{const r=R(m.id);const tie=r&&Number.isInteger(r.a)&&r.a===r.b;const w=winner(m);
+    return `<div class="mrow"><div class="mh"><span>Zona ${m.z}</span><span>Mesa ${m.mesa}</span></div><div class="mline"><span class="t1 ${w===m.a?"win":""}">${tfull(m.a)}</span>${scoreInputs(m.id,m.a,m.b)}<span class="t2 ${w===m.b?"win":""}">${tfull(m.b)}</span></div>${tie?'<div class="tiebox"><span class="warn">Empate: falta la mano extra</span></div>':""}</div>`}).join("");
+  const rests=Z.map(z=>{const t=S.zonas[z];if(t.length===5)return `Zona ${z}: ${tname(t[R5[f]])}`;return f===4?"Zona D: toda la zona":""}).filter(Boolean);
+  h+=`<div class="rest">Descansan: ${esc(rests.join(" · "))}</div></div>`;
+  h+=`<details class="zdet"><summary>Ver las zonas</summary><div class="zgrid">${Z.map((z,i)=>`<div class="zcard"><h3>Zona ${z}<span>${z==="D"?"Mesas 4 y 5":"Mesa "+(i+1)}</span></h3><ol>${S.zonas[z].map(n=>`<li>${tfull(n)}</li>`).join("")}</ol></div>`).join("")}</div>
+  <p class="small" style="margin-top:10px">El orden de cada zona es el del sorteo y define el fixture. ${anyRes?"El sorteo ya no se puede rehacer porque hay resultados cargados.":""}</p>
+  ${(anyRes||!KEY)?"":`<button class="btn" id="redo">Rehacer sorteo</button><div id="confirm"><p style="margin:0 0 10px">¿Rehacer el sorteo? Se cambian todas las zonas.</p><button class="btn y" id="redoYes">Sí, rehacer</button> <button class="btn" id="redoNo">Cancelar</button></div>`}</details>`;
+  const open=v.querySelector("details.zdet")?.open;
+  v.innerHTML=h;if(open)v.querySelector("details.zdet").open=true;
+}
+function renderT(){
+  const v=$("vt");if(!valid()){v.innerHTML=`<h2>Tablas</h2><p>Primero hay que sortear las zonas.</p>`;return;}
+  const zd=zoneDone();const rs=resto();const top4=rs.slice(0,4).map(r=>r.n);
+  const row=(r,i,q,out,extra="")=>`<tr class="${q?"q":""} ${out?"out":""}"><td>${i}</td><td class="n">${tfull(r.n)}${r.tie?' <span class="tag">Empate: sorteo</span>':""}${extra}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td class="hm">${r.pf}</td><td class="hm">${r.pc}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td></tr>`;
+  const head=`<tr><th>#</th><th style="text-align:start">Equipo</th><th>PJ</th><th>PG</th><th>PP</th><th class="hm">PF</th><th class="hm">PC</th><th>Dif</th></tr>`;
+  let h=`<h2>Tablas de las zonas</h2><p class="small">${zd?"Zonas terminadas.":"Tablas en vivo: cambian con cada resultado."} Clasifican a octavos los 3 primeros de cada zona y los 4 mejores del resto.</p><div class="zgrid">`;
+  Z.forEach(z=>{h+=`<div class="zcard"><h3>Zona ${z}<span>${S.zonas[z].length} equipos</span></h3><div class="scroll"><table>${head}${table(z).map((r,i)=>row(r,i+1,i<3,false)).join("")}</table></div></div>`});
+  h+=`</div><h2>Mejores del resto</h2><p class="small">Los equipos del 4.º puesto para abajo de cada zona, comparados entre sí (todos jugaron 4 partidos). Pasan los 4 primeros; los 5 últimos quedan afuera.</p><div class="zcard"><div class="scroll"><table>${head}${rs.map((r,i)=>row(r,i+1,i<4,i>=4,` <small>(${r.pos}.º ${r.z})</small>`)).join("")}</table></div></div>`;
+  v.innerHTML=h;
+}
+function kmHtml(m,cls=""){
+  const lock=!(m.a&&m.b);const w=winner(m);const r=R(m.id);const tie=r&&Number.isInteger(r.a)&&r.a===r.b;
+  const side=(n,l,s)=>`<div class="tm"><span class="nm ${w&&w===n?"win":""}">${n?tfull(n):`<span class="small">${esc(l)}</span>`}</span>${lock?"<span></span>":`<input ${KEY?"":"disabled"} inputmode="numeric" aria-label="Puntos ${esc(tname(n))}" data-id="${m.id}" data-s="${s}" value="${r?.[s]??""}">`}</div>`;
+  return `<div class="km ${cls}"><div class="h"><span>${esc(m.id.slice(1).replace("F","Gran final").replace(/^T$/,"3.º y 4.º puesto"))}</span><span>${m.hora} · Mesa ${m.mesa}</span></div>${side(m.a,m.la,"a")}${side(m.b,m.lb,"b")}${tie?'<div style="padding:4px 10px"><span class="warn">Empate: falta la mano extra</span></div>':""}</div>`;
+}
+const ROUNDS=[["Octavos",["O1","O2","O3","O4","O5","O6","O7","O8"]],["Cuartos",["C1","C2","C3","C4"]],["Semis",["S1","S2"]],["Final",["F","T"]]];
+function renderC(){
+  const v=$("vc");const {M,ready,proj}=cup();
+  let h=`<h2>Cuadro de la copa</h2><p class="small">${ready?"Cargá los resultados y el cuadro avanza solo.":"Los octavos se completan solos cuando estén cargados los 42 partidos de las zonas."}</p>`;
+  if(!ready&&valid()){h+=`<details class="zdet" style="margin-bottom:14px"><summary>Ver cómo quedarían los octavos con las tablas de ahora</summary><div style="padding:10px 0;font-size:14px;display:grid;gap:6px">${Object.entries(proj).map(([k,t])=>`<div><b>${k}</b> · ${tfull(t[0])} contra ${tfull(t[1])}</div>`).join("")}</div></details>`}
+  const auto=Math.max(0,ROUNDS.findIndex(r=>r[1].some(k=>{const m=M["K"+k];return !(m.a&&m.b&&done(m.id))})));
+  const ri=selR??auto;
+  h+=`<div class="chips" role="tablist">${ROUNDS.map((r,i)=>`<button class="chip ${i===ri?"on":""}" data-r="${i}" role="tab" aria-selected="${i===ri}">${r[0]}<small>${M["K"+r[1][0]].hora}</small></button>`).join("")}</div>`;
+  h+=`<div class="kgrid">${ROUNDS[ri][1].map(k=>kmHtml(M["K"+k],k==="F"?"final":"")).join("")}</div>`;
+  if(winner(M.KF))h+=`<div class="champ">▶ Campeón 2026<br>${tname(winner(M.KF))}<br><span style="font-size:14px;font-weight:600">${esc(E[winner(M.KF)].join(" · "))}</span></div>`;
+  const op=v.querySelector("details.zdet")?.open;v.innerHTML=h;if(op&&v.querySelector("details.zdet"))v.querySelector("details.zdet").open=true;
+}
+function stats(){
+  const ms=zoneMatches();$("stZ").textContent=`${ms.filter(m=>done(m.id)).length}/42`;
+  const {M}=cup();const ks=Object.values(M);$("stK").textContent=`${ks.filter(m=>m.a&&m.b&&done(m.id)).length}/16`;
+  let now="Sorteo";if(valid()){now="Copa";for(let f=0;f<5;f++){const fm=ms.filter(m=>m.f===f);if(fm.some(m=>!done(m.id))){now="Fecha "+(f+1);break}}
+    if(now==="Copa"){const o=["KO1","KO2","KO3","KO4","KO5","KO6","KO7","KO8"].some(k=>!done(k))?"Octavos":["KC1","KC2","KC3","KC4"].some(k=>!done(k))?"Cuartos":["KS1","KS2"].some(k=>!done(k))?"Semis":!done("KF")?"Final":"Terminado";now=o}}
+  $("stN").textContent=now;
+}
+function render(){const a=document.activeElement;const key=a&&a.dataset&&a.dataset.id?a.dataset.id+a.dataset.s:null;renderZ();renderT();renderC();stats();search();
+  if(key){const el=document.querySelector(`input[data-id="${key.slice(0,-1)}"][data-s="${key.slice(-1)}"]`);if(el)el.focus()}}
+function search(){
+  const q=$("q").value.trim().toLowerCase();const out=$("hits");if(!q){out.innerHTML="";return}
+  const ns=Object.keys(E).map(Number).filter(n=>String(n)===q||E[n].some(p=>p.toLowerCase().includes(q))).slice(0,4);
+  if(!ns.length){out.innerHTML=`<div class="hit">No hay coincidencias.</div>`;return}
+  const ms=zoneMatches();const {M}=cup();
+  out.innerHTML=ns.map(n=>{const z=valid()?Z.find(z=>S.zonas[z].includes(n)):null;
+    const mine=ms.filter(m=>m.a===n||m.b===n).map(m=>`Fecha ${m.f+1} (${HORA[m.f]}, mesa ${m.mesa}) contra ${tname(m.a===n?m.b:m.a)}${done(m.id)?(winner(m)===n?" · ganó":" · perdió"):""}`);
+    const ko=Object.values(M).filter(m=>m.a===n||m.b===n).map(m=>`${m.id.slice(1)} (${m.hora}, mesa ${m.mesa})`);
+    return `<div class="hit"><b>${tname(n)}</b>: ${esc(E[n].join(" · "))}<br>${z?`Zona ${z} · ${esc(mine.join(" · "))}${ko.length?"<br>Copa: "+esc(ko.join(" · ")):""}`:"Zona sin sortear todavía."}</div>`}).join("");
+}
+function route(){const h=(location.hash||"#zonas").slice(1);const m={zonas:"vz",tablas:"vt",cuadro:"vc",cronograma:"vk",reglas:"vr"};const k=m[h]?h:"zonas";
+  Object.entries(m).forEach(([n,id])=>{$(id).hidden=n!==k});$("tz").classList.toggle("on",k==="zonas");$("tt").classList.toggle("on",k==="tablas");$("tc").classList.toggle("on",k==="cuadro");$("tr").classList.toggle("on",k==="reglas");$("tk").classList.toggle("on",k==="cronograma")}
+
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const API="https://script.google.com/macros/s/AKfycbzxK0r-XSA2s7RjqjbZPHtWQqUwBqmG7mGGN18LmwEm21Rz3Wc5xnM6w2SEXDybssT7PQ/exec";
+let KEY="";try{KEY=localStorage.getItem("truco26-clave")||""}catch(e){}
+let inflight=0,pendingRender=false,lastJSON="";
+const typing=()=>{const a=document.activeElement;return !!(a&&a.dataset&&a.dataset.id)};
+function apply(d){const j=JSON.stringify(d);if(j===lastJSON)return;lastJSON=j;S.zonas=d.zonas||null;S.res=d.res||{};saveLocal();if(typing())pendingRender=true;else render()}
+function stamp(){const n=new Date();return [n.getHours(),n.getMinutes(),n.getSeconds()].map(x=>String(x).padStart(2,"0")).join(":")}
+async function pull(){
+  if(!API.startsWith("https://")){$("sync").textContent="Falta conectar la planilla: pegá el link de Apps Script en el código.";return}
+  if(inflight)return;
+  try{const r=await fetch(API+"?t="+Date.now());const d=await r.json();if(!inflight)apply(d);$("sync").textContent="En vivo · se actualiza sola cada 4 segundos · última: "+stamp()}
+  catch(e){$("sync").textContent="Sin conexión con la planilla. Reintentando…"}
+}
+async function push(payload){
+  if(!API.startsWith("https://")){$("sync").textContent="Falta conectar la planilla.";return}
+  inflight++;
+  try{const r=await fetch(API,{method:"POST",body:JSON.stringify({...payload,clave:KEY})});const d=await r.json();
+    if(d.error==="clave"){KEY="";try{localStorage.removeItem("truco26-clave")}catch(e){}renderKey();lastJSON="";inflight--;await pull();render();$("sync").textContent="La clave no es correcta. No se guardó el cambio.";return}
+    inflight--;lastJSON="";apply(d);$("sync").textContent="Guardado · "+stamp()}
+  catch(e){inflight--;$("sync").textContent="No se pudo guardar. Revisá la conexión y volvé a cargarlo."}
+}
+async function setZonas(z){S.zonas=z;S.res={};render();push({action:"sorteo",zonas:z})}
+async function setRes(id,val){if(val)S.res[id]=val;else delete S.res[id];render();push({action:"resultado",id,a:val?val.a:null,b:val?val.b:null})}
+function clearRes(){}
+function renderKey(){
+  const k=$("keybar");
+  k.innerHTML=KEY?`<p class="small" style="margin:0">Modo organización: podés cargar resultados. <button class="btn" id="keyout" style="min-height:36px;padding:4px 12px;font-size:13px;margin-left:8px">Salir</button></p>`
+  :`<form id="keyform" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label for="keyin" style="font-weight:700;font-size:14px">¿Sos de la organización?</label><input id="keyin" type="password" autocomplete="off" placeholder="Clave para cargar" style="flex:1 1 180px;min-height:44px;font-size:16px;padding:8px 12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)"><button class="btn y">Entrar</button></form>`;
+}
+document.addEventListener("submit",e=>{if(e.target.id==="keyform"){e.preventDefault();const v=$("keyin").value.trim();if(!v)return;KEY=v;try{localStorage.setItem("truco26-clave",v)}catch(x){}renderKey();render()}});
+document.addEventListener("click",e=>{if(e.target.id==="keyout"){KEY="";try{localStorage.removeItem("truco26-clave")}catch(x){}renderKey();render()}});
+document.addEventListener("focusout",()=>setTimeout(()=>{if(pendingRender&&!typing()){pendingRender=false;render()}},50));
+function shuffle(){const a=Object.keys(E).map(Number);for(let i=a.length-1;i>0;i--){const r=new Uint32Array(1);crypto.getRandomValues(r);const j=r[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}
+  return {A:a.slice(0,5),B:a.slice(5,10),C:a.slice(10,15),D:a.slice(15)}}
+
+document.addEventListener("click",e=>{const t=e.target;
+  if(t.id==="draw")setZonas(shuffle());
+  const ch=t.closest&&t.closest(".chip");if(ch){if(ch.dataset.f!==undefined)selF=+ch.dataset.f;if(ch.dataset.r!==undefined)selR=+ch.dataset.r;render();return}
+  if(t.id==="redo"){$("confirm").style.display="block"}
+  if(t.id==="redoNo"){$("confirm").style.display="none"}
+  if(t.id==="redoYes")setZonas(shuffle());});
+document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||!t.dataset.id)return;
+  const id=t.dataset.id;const ins=document.querySelectorAll(`input[data-id="${id}"]`);const g={};ins.forEach(i=>{const v=i.value.trim();g[i.dataset.s]=v===""?null:Math.max(0,parseInt(v,10))});
+  if(g.a==null&&g.b==null){setRes(id,null);return}
+  if(g.a==null||g.b==null||isNaN(g.a)||isNaN(g.b)){if(R(id))return;S.res[id]={a:g.a,b:g.b};return}
+  setRes(id,{a:g.a,b:g.b,t:Date.now()});});
+$("q").addEventListener("input",search);
+const CRONO=[
+["10:45","11:00","Acreditación","Cada equipo avisa en la mesa de control que llegó completo y se ubica en su mesa.","—","—"],
+["11:00","11:10","Bienvenida y reglas","Presentación del torneo, reglas principales y premios.","—","—"],
+["11:10","11:28","Fecha 1 · juego","Aviso a las 11:25. Timbre final a las 11:28.","9","1 a 5"],
+["11:28","11:32","Fecha 1 · carga y cambio","Se cargan los resultados y los equipos pasan a su próximo partido.","—","—"],
+["11:32","11:50","Fecha 2 · juego","Aviso a las 11:47. Timbre final a las 11:50.","9","1 a 5"],
+["11:50","11:54","Fecha 2 · carga y cambio","Se cargan los resultados.","—","—"],
+["11:54","12:12","Fecha 3 · juego","Aviso a las 12:09. Timbre final a las 12:12.","9","1 a 5"],
+["12:12","12:16","Fecha 3 · carga y cambio","Se cargan los resultados.","—","—"],
+["12:16","12:34","Fecha 4 · juego","Aviso a las 12:31. Timbre final a las 12:34.","9","1 a 5"],
+["12:34","12:38","Fecha 4 · carga y cambio","Se cargan los resultados. La zona D termina sus 4 partidos.","—","—"],
+["12:38","12:56","Fecha 5 · juego","Juegan las zonas A, B y C. Aviso a las 12:53. Timbre final a las 12:56.","6","1 a 3"],
+["12:56","13:00","Cierre de zonas","Se cargan los últimos resultados.","—","—"],
+["13:00","13:30","Almuerzo","Se revisan las tablas y se resuelven los empates. A las 13:20 se muestra el cuadro de octavos en la TV.","—","—"],
+["13:30","13:48","Octavos · juego","Aviso a las 13:45. Timbre final a las 13:48.","8","1 a 4"],
+["13:48","13:52","Octavos · carga y cambio","Se cargan los resultados y el cuadro avanza.","—","—"],
+["13:52","14:10","Cuartos · juego","Aviso a las 14:07. Timbre final a las 14:10.","4","1 y 2"],
+["14:10","14:14","Cuartos · carga y cambio","Se cargan los resultados.","—","—"],
+["14:14","14:32","Semis · juego","Aviso a las 14:29. Timbre final a las 14:32.","2","1"],
+["14:32","14:40","Preparación de la final","Se arma la mesa 1 frente a la TV y se presenta a los finalistas.","—","—"],
+["14:40","15:20","Gran final y 3.º puesto","Final a 30 con pica pica en la mesa 1, con 40 minutos de límite. El 3.º puesto se juega a 15 en la mesa 2, de 14:40 a 14:58.","2","1 y 2"],
+["15:20","15:30","Premios y foto","Entrega de premios y foto de los campeones.","—","—"]];
+const mins=h=>{const [a,b]=h.split(":").map(Number);return a*60+b};
+function renderK(){
+  const now=new Date();const isDay=now.getFullYear()===2026&&now.getMonth()===11&&now.getDate()===18;const nm=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
+  const cur=isDay?CRONO.findIndex(r=>nm>=mins(r[0])&&nm<mins(r[1])):-1;
+  $("crono").innerHTML=`<tr><th>Desde</th><th>Hasta</th><th>Duración</th><th style="text-align:start">Qué pasa</th><th>Partidos a la vez</th><th>Mesas</th></tr>`+CRONO.map((r,i)=>`<tr class="${i===cur?"q":""}"><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${mins(r[1])-mins(r[0])} min</td><td class="n"><b>${esc(r[2])}</b><br><span class="small">${esc(r[3])}</span></td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join("");
+  let msg;
+  if(!isDay){msg="El reloj se activa el viernes 18 de diciembre.";$("stR").textContent="—";$("stRt").textContent="reloj del torneo"}
+  else if(cur<0){const nx=CRONO.find(r=>mins(r[0])>nm);msg=nx?`Próximo: ${nx[2]} a las ${nx[0]}.`:"El torneo terminó.";$("stR").textContent=nx?nx[0]:"Fin";$("stRt").textContent=nx?nx[2]:"torneo terminado"}
+  else{const r=CRONO[cur];const left=Math.max(0,mins(r[1])*60-(now.getHours()*3600+now.getMinutes()*60+now.getSeconds()));const mm=String(Math.floor(left/60)).padStart(2,"0"),ss=String(left%60).padStart(2,"0");
+    msg=`Ahora: ${r[2]}, hasta las ${r[1]}. Faltan ${mm}:${ss}.`;$("stR").textContent=`${mm}:${ss}`;$("stRt").textContent=r[2]}
+  $("nowbox").innerHTML=`<p style="background:#000;color:#fff;padding:12px 16px;font-weight:700;margin:0 0 14px">${esc(msg)}</p>`;
+}
+renderK();setInterval(renderK,1000);
+const tip=$("tip");
+function showTip(el){const n=el.dataset.n;tip.innerHTML=`<b>${tname(n)}</b>${E[n].map(esc).join("<br>")}`;tip.style.display="block";const r=el.getBoundingClientRect();const w=tip.offsetWidth,h=tip.offsetHeight;let x=Math.max(8,Math.min(r.left,innerWidth-w-8));let y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;tip.style.left=x+"px";tip.style.top=y+"px"}
+const hideTip=()=>{tip.style.display="none"};
+document.addEventListener("mouseover",e=>{const el=e.target.closest&&e.target.closest(".eq");if(el)showTip(el);else hideTip()});
+document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest(".eq");if(el)showTip(el)});
+document.addEventListener("focusout",hideTip);
+window.addEventListener("scroll",hideTip,{passive:true});
+window.addEventListener("hashchange",route);
+
+try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s&&s.zonas!==undefined)S=s}catch(e){}
+route();renderKey();render();pull();setInterval(pull,4000);
+}
+</script>
+</body>
+</html>
