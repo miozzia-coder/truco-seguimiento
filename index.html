@@ -141,7 +141,7 @@ h2{font-size:26px;line-height:1.1;margin:26px 0 12px;font-weight:800}
 <p>Cruces de cuartos: 1.º contra 8.º, 4.º contra 5.º, 2.º contra 7.º y 3.º contra 6.º. En semis se cruzan los ganadores de los dos primeros y los de los dos últimos.</p>
 <h2>Qué hace la mesa de control</h2>
 <div class="zgrid">
-<div class="zcard"><h3>Antes de cada fecha</h3><p style="margin:0;padding:10px 12px;font-size:14px">Confirmar que cada mesa tiene sus dos partidos sentados y mazo. Tocar el timbre de inicio.</p></div>
+<div class="zcard"><h3>Antes de cada fecha</h3><p style="margin:0;padding:10px 12px;font-size:14px">Confirmar que las 11 mesas tienen a sus 6 jugadores sentados y un mazo. Tocar el timbre de inicio.</p></div>
 <div class="zcard"><h3>Durante</h3><p style="margin:0;padding:10px 12px;font-size:14px">Aviso a los 15 minutos y timbre final a los 18. Los árbitros resuelven las dudas en la mesa.</p></div>
 <div class="zcard"><h3>En los 4 minutos de cambio</h3><p style="margin:0;padding:10px 12px;font-size:14px">Cargar los resultados en la pestaña Fechas. Si hay empate, se juega una mano más antes de cargar.</p></div>
 <div class="zcard"><h3>Al cerrar la tabla</h3><p style="margin:0;padding:10px 12px;font-size:14px">Revisar la tabla, resolver por sorteo los empates que marque la página y poner el Camino al campeón en la tele.</p></div>
@@ -197,7 +197,7 @@ const E={};Object.keys(E0).forEach(k=>E[k]=E0[k].map(tc));
 const Z=["L"];
 const HORA=["14:10","14:32","14:54"];
 const NF=3;
-const MS=["1A","1B","2A","2B","3A","3B","4A","4B","5A","5B","6A"];
+const MS=["1","2","3","4","5","6","7","8","9","10","11"];
 const FX=[0,1,2].map(r=>{const p=[[21,r]];for(let i=1;i<=10;i++)p.push([(r+i)%21,(r-i+21)%21]);return p});
 const valid=()=>!!(S.zonas&&Array.isArray(S.zonas.L)&&S.zonas.L.length===22);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -235,9 +235,9 @@ const LBL={C1:["1.º","8.º"],C2:["4.º","5.º"],C3:["2.º","7.º"],C4:["3.º","
 function cup(){
   const ready=valid()&&zoneDone();const ct=valid()?cupTeams():{};
   const M={};const mk=(id,a,b,la,lb,hora,mesa)=>M[id]={id,a,b,la,lb,hora,mesa};
-  ["C1","C2","C3","C4"].forEach((k,i)=>mk("K"+k,ready?ct[k][0]:null,ready?ct[k][1]:null,LBL[k][0]+" de la tabla",LBL[k][1]+" de la tabla","15:20",`${Math.floor(i/2)+1}${i%2?"B":"A"}`));
+  ["C1","C2","C3","C4"].forEach((k,i)=>mk("K"+k,ready?ct[k][0]:null,ready?ct[k][1]:null,LBL[k][0]+" de la tabla",LBL[k][1]+" de la tabla","15:20",`${i+1}`));
   const W=k=>winner(M[k]),L=k=>loser(M[k]);
-  [["S1","C1","C2"],["S2","C3","C4"]].forEach(([c,x,y],i)=>mk("K"+c,W("K"+x),W("K"+y),"Ganador "+x,"Ganador "+y,"15:42",`1${i?"B":"A"}`));
+  [["S1","C1","C2"],["S2","C3","C4"]].forEach(([c,x,y],i)=>mk("K"+c,W("K"+x),W("K"+y),"Ganador "+x,"Ganador "+y,"15:42",`${i+1}`));
   mk("KF",W("KS1"),W("KS2"),"Ganador S1","Ganador S2","16:08","1");
   mk("KT",L("KS1"),L("KS2"),"Perdedor S1","Perdedor S2","16:08","2");
   return {M,ready,proj:valid()?ct:{}};
