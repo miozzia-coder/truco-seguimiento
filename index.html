@@ -6,7 +6,7 @@
 <title>Seguimiento del torneo de truco</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Torneo de Truco IMS 2026">
-<meta property="og:description" content="Seguimiento en vivo: fechas, resultados, tabla y cuadro. Viernes 18/12 desde las 14 hs.">
+<meta property="og:description" content="Seguimiento en vivo: fechas, resultados, tabla y camino al campeón. Viernes 18/12.">
 <meta property="og:image" content="https://miozzia-coder.github.io/truco-seguimiento/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -51,8 +51,8 @@ nav a.on{background:var(--y);color:#000}
 <div class="wrap">
 <p class="vol">▶ TORNEO DE TRUCO · IMS 2026 · MESA DE CONTROL</p>
 <h1>Seguimiento del <span>torneo</span></h1>
-<div class="stats"><div><b id="stZ">0/33</b>partidos de las fechas</div><div><b id="stK">0/8</b>partidos de copa</div><div><b id="stN">—</b>ahora</div><div><b id="stR">—</b><span id="stRt">reloj del torneo</span></div></div>
-<nav><a href="#zonas" id="tz">Fechas</a><a href="#tablas" id="tt">Tabla</a><a href="#cuadro" id="tc">Cuadro</a><a href="#cronograma" id="tk">Cronograma</a><a href="#reglas" id="tr">Reglamento</a></nav>
+<div class="stats"><div><b id="stZ">0/33</b>partidos de las fechas</div><div><b id="stK">0/8</b>partidos de copa</div><div><b id="stN">—</b>ahora</div></div>
+<nav><a href="#zonas" id="tz">Fechas</a><a href="#tablas" id="tt">Tabla</a><a href="#cuadro" id="tc">Cuadro</a><a href="#reglas" id="tr">Reglamento</a></nav>
 </div>
 </header>
 <div class="wrap">
@@ -102,41 +102,50 @@ h2{font-size:26px;line-height:1.1;margin:26px 0 12px;font-weight:800}
 #tip b{color:var(--y);display:block;font-size:13px}
 </style>
 <div id="tip" role="tooltip"></div>
+<div id="tv" hidden></div>
+<style>
+.tvb{margin:0 0 12px}
+.bk .bbox{fill:var(--bg);stroke:var(--line);stroke-width:2}.bk .bfin{fill:var(--bg);stroke:#F4AF14;stroke-width:4}
+.bk .bh{fill:#000}.bk .bhy{fill:#F4AF14}.bk .bh-t{fill:#fff}.bk .bhy-t{fill:#F4AF14}
+.bk .bt{fill:var(--ink)}.bk .bs,.bk .bl{fill:var(--soft)}.bk .bw{fill:#000}.bk .bln{stroke:var(--line)}
+:root[data-theme=dark] .bk .bh,.bk .bh{fill:#000}
+#tv{position:fixed;inset:0;z-index:100;background:#000;color:#fff;--bg:#000;--ink:#fff;--line:#fff;--soft:#bdbdbd;display:flex;flex-direction:column;padding:2.2vh 2.5vw 1.5vh;overflow:hidden}
+#tv[hidden]{display:none}
+#tv .tvh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.6vh solid #F4AF14;padding-bottom:1.2vh;margin-bottom:1.6vh}
+#tv .vol{font-size:1.8vh}#tv h1{font-size:5.6vh;margin:.4vh 0 0}#tv .tvr{text-align:right;font-size:2vh}#tv .tvr p{margin:0 0 .8vh}
+#tv .btn{min-height:0;padding:.6vh 1.2vw;font-size:1.6vh;background:#fff;color:#000;border-color:#fff;opacity:.6}
+#tv .tvb2{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#tv .tvb2 svg{max-height:100%;max-width:100%;height:100%}
+#tv .bk .bh{fill:#222}
+.tvt{width:100%;height:100%;font-size:2.35vh;border-collapse:collapse}
+.tvt th{font-size:1.7vh;background:#F4AF14;color:#000;padding:.5vh .6vw}
+.tvt td{padding:0 .6vw;border-bottom:1px solid #444;color:#fff;height:calc((100vh - 16vh)/23)}
+.tvt td.pl{color:#bdbdbd;font-size:1.9vh}
+.tvt tr.q td:first-child{box-shadow:inset .6vw 0 0 #F4AF14;font-weight:800}
+.tvt tr.cut td{border-bottom:.4vh solid #F4AF14}
+.tvt tr.out td{color:#777;text-decoration:none}
+</style>
 <main class="wrap">
 <section id="vz"></section>
 <section id="vt" hidden></section>
 <section id="vc" hidden></section>
-<section id="vk" hidden>
-<h2>Cronograma del viernes</h2>
-<p>Cada partido dura <b>18 minutos de juego</b>. A los 15 minutos suena un aviso (quedan 3) y a los 18 el timbre final: se termina la mano que se está jugando y gana el que va arriba. Después hay <b>4 minutos</b> para cargar el resultado y cambiar de mesa. La gran final es la excepción: a 30 puntos con pica pica y 35 minutos de límite.</p>
-<div id="nowbox"></div>
-<div class="zcard"><div class="scroll"><table id="crono"></table></div></div>
-<h2>Qué hace la mesa de control</h2>
-<div class="zgrid">
-<div class="zcard"><h3>Antes de cada fecha</h3><p style="margin:0;padding:10px 12px;font-size:14px">Confirmar que cada mesa tiene sus dos partidos sentados y mazo. Tocar el timbre de inicio a la hora exacta.</p></div>
-<div class="zcard"><h3>Durante</h3><p style="margin:0;padding:10px 12px;font-size:14px">Aviso a los 15 minutos y timbre final a los 18. Los árbitros resuelven las dudas en la mesa.</p></div>
-<div class="zcard"><h3>En los 4 minutos de cambio</h3><p style="margin:0;padding:10px 12px;font-size:14px">Cargar los resultados en la pestaña Fechas. Si hay empate, se juega una mano más antes de cargar.</p></div>
-<div class="zcard"><h3>Al cerrar la tabla</h3><p style="margin:0;padding:10px 12px;font-size:14px">Entre las 15:12 y las 15:20: revisar la tabla, resolver por sorteo los empates que marque la página y mostrar los cuartos en la TV.</p></div>
-</div>
-</section>
+<section id="vk" hidden></section>
 <section id="vr" hidden>
 <h2>Formato y horario</h2>
 <p>Juegan 22 equipos de 3. Primero hay 3 fechas: en cada fecha juegan los 22 equipos a la vez y nadie repite rival. Con los resultados se arma una tabla general. Los 8 mejores pasan a cuartos y desde ahí es eliminación directa hasta la final.</p>
-<div class="zcard"><div class="scroll"><table>
-<tr><th>Hora</th><th style="text-align:start">Qué pasa</th></tr>
-<tr><td>13:45</td><td class="n">Acreditación</td></tr>
-<tr><td>14:00</td><td class="n">Bienvenida y reglas</td></tr>
-<tr><td>14:10 a 15:12</td><td class="n">Fechas 1, 2 y 3 (14:10, 14:32 y 14:54). Juegan los 22 equipos a la vez, en las mesas 1 a 6</td></tr>
-<tr><td>15:12 a 15:20</td><td class="n">Cierre de la tabla. En la TV se muestran la tabla y los cuartos</td></tr>
-<tr><td>15:20</td><td class="n">Cuartos</td></tr>
-<tr><td>15:42</td><td class="n">Semis</td></tr>
-<tr><td>16:08 a 16:43</td><td class="n">Gran final en la mesa 1 y partido por el 3.º puesto en la mesa 2</td></tr>
-<tr><td>16:45 a 16:55</td><td class="n">Premios y foto</td></tr>
-</table></div></div>
+<h2>Duración de los partidos</h2>
+<p>Cada partido dura <b>18 minutos de juego</b>. A los 15 minutos suena un aviso y a los 18 el timbre final: se termina la mano que se está jugando y gana el que va arriba. Después hay <b>4 minutos</b> para cargar el resultado y cambiar de mesa. La gran final es a 30 puntos con pica pica y 35 minutos de límite.</p>
 <h2>Quiénes pasan a cuartos</h2>
 <p>Pasan los 8 primeros de la tabla general. Quedan afuera 14 equipos.</p>
 <p>Para ordenar la tabla se mira, en este orden: partidos ganados, diferencia de puntos, puntos a favor, el resultado entre los empatados y, si siguen iguales, sorteo.</p>
 <p>Cruces de cuartos: 1.º contra 8.º, 4.º contra 5.º, 2.º contra 7.º y 3.º contra 6.º. En semis se cruzan los ganadores de los dos primeros y los de los dos últimos.</p>
+<h2>Qué hace la mesa de control</h2>
+<div class="zgrid">
+<div class="zcard"><h3>Antes de cada fecha</h3><p style="margin:0;padding:10px 12px;font-size:14px">Confirmar que cada mesa tiene sus dos partidos sentados y mazo. Tocar el timbre de inicio.</p></div>
+<div class="zcard"><h3>Durante</h3><p style="margin:0;padding:10px 12px;font-size:14px">Aviso a los 15 minutos y timbre final a los 18. Los árbitros resuelven las dudas en la mesa.</p></div>
+<div class="zcard"><h3>En los 4 minutos de cambio</h3><p style="margin:0;padding:10px 12px;font-size:14px">Cargar los resultados en la pestaña Fechas. Si hay empate, se juega una mano más antes de cargar.</p></div>
+<div class="zcard"><h3>Al cerrar la tabla</h3><p style="margin:0;padding:10px 12px;font-size:14px">Revisar la tabla, resolver por sorteo los empates que marque la página y poner el Camino al campeón en la tele.</p></div>
+</div>
 <h2>Reglas de juego</h2>
 <div class="zgrid">
 <div class="zcard"><h3>01. Equipos</h3><p style="margin:0;padding:10px 12px;font-size:14px">Se juega de a 6, tres contra tres. En los bancos se sientan alternados: A·B·A frente a B·A·B.</p></div>
@@ -245,9 +254,9 @@ function renderZ(){
   if(!valid()){v.innerHTML=`<h2>Sorteo del fixture</h2>${S.zonas?'<p class="warn" style="display:inline-block;font-size:14px;padding:4px 8px">El sorteo guardado es del formato anterior, por zonas. Hay que hacerlo de nuevo.</p>':""}<p>El sorteo arma las 3 fechas con los 22 equipos: en cada fecha juegan todos a la vez y nadie repite rival.</p>${KEY?'<button class="btn y" id="draw">Sortear fixture</button>':'<p class="small">Para sortear, ingresá la clave de la organización arriba.</p>'}`;return;}
   const anyRes=Object.keys(S.res).length>0;const ms=zoneMatches();
   const f=selF??curF();
-  let h=`<h2>Fechas</h2><div class="chips" role="tablist">${[0,1,2].map(i=>{const fm=ms.filter(m=>m.f===i);const ok=fm.every(m=>done(m.id));return `<button class="chip ${i===f?"on":""}" data-f="${i}" role="tab" aria-selected="${i===f}">Fecha ${i+1}<small>${HORA[i]}${ok?" · lista":""}</small></button>`}).join("")}</div>`;
+  let h=`<h2>Fechas</h2><div class="chips" role="tablist">${[0,1,2].map(i=>{const fm=ms.filter(m=>m.f===i);const ok=fm.every(m=>done(m.id));return `<button class="chip ${i===f?"on":""}" data-f="${i}" role="tab" aria-selected="${i===f}">Fecha ${i+1}<small>${ok?"lista":"&nbsp;"}</small></button>`}).join("")}</div>`;
   const fm=ms.filter(m=>m.f===f);const nd=fm.filter(m=>done(m.id)).length;
-  h+=`<div class="fecha"><p><span>Fecha ${f+1} · ${HORA[f]} hs</span><span>${nd}/${fm.length} cargados</span></p>`;
+  h+=`<div class="fecha"><p><span>Fecha ${f+1}</span><span>${nd}/${fm.length} cargados</span></p>`;
   h+=fm.map(m=>{const r=R(m.id);const tie=r&&Number.isInteger(r.a)&&r.a===r.b;const w=winner(m);
     return `<div class="mrow"><div class="mh"><span>Mesa ${m.mesa}</span><span></span></div><div class="mline"><span class="t1 ${w===m.a?"win":""}">${tfull(m.a)}</span>${scoreInputs(m.id,m.a,m.b)}<span class="t2 ${w===m.b?"win":""}">${tfull(m.b)}</span></div>${tie?'<div class="tiebox"><span class="warn">Empate: falta la mano extra</span></div>':""}</div>`}).join("");
   h+=`<div class="rest">Juegan los 22 equipos. Nadie descansa.</div></div>`;
@@ -260,25 +269,64 @@ function renderT(){
   const zd=zoneDone();
   const row=(r,i,q,out)=>`<tr class="${q?"q":""} ${out?"out":""}"><td>${i}</td><td class="n">${tfull(r.n)}${r.tie&&(i===8)?' <span class="tag">Empate: sorteo</span>':""}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td class="hm">${r.pf}</td><td class="hm">${r.pc}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td></tr>`;
   const head=`<tr><th>#</th><th style="text-align:start">Equipo</th><th>PJ</th><th>PG</th><th>PP</th><th class="hm">PF</th><th class="hm">PC</th><th>Dif</th></tr>`;
-  v.innerHTML=`<h2>Tabla general</h2><p class="small">${zd?"Fechas terminadas.":"Tabla en vivo: cambia con cada resultado."} Pasan a cuartos los 8 primeros (marcados en amarillo).</p><div class="zcard"><div class="scroll"><table>${head}${table().map((r,i)=>row(r,i+1,i<8,zd&&i>=8)).join("")}</table></div></div>`;
+  v.innerHTML=`<h2>Tabla general</h2><button class="btn y tvb" data-tv="tabla">▶ Pantalla completa para la tele</button><p class="small">${zd?"Fechas terminadas.":"Tabla en vivo: cambia con cada resultado."} Pasan a cuartos los 8 primeros (marcados en amarillo).</p><div class="zcard"><div class="scroll"><table>${head}${table().map((r,i)=>row(r,i+1,i<8,zd&&i>=8)).join("")}</table></div></div>`;
 }
 function kmHtml(m,cls=""){
   const lock=!(m.a&&m.b);const w=winner(m);const r=R(m.id);const tie=r&&Number.isInteger(r.a)&&r.a===r.b;
   const side=(n,l,s)=>`<div class="tm"><span class="nm ${w&&w===n?"win":""}">${n?tfull(n):`<span class="small">${esc(l)}</span>`}</span>${lock?"<span></span>":`<input ${KEY?"":"disabled"} inputmode="numeric" aria-label="Puntos ${esc(tname(n))}" data-id="${m.id}" data-s="${s}" value="${r?.[s]??""}">`}</div>`;
-  return `<div class="km ${cls}"><div class="h"><span>${esc(m.id.slice(1).replace("F","Gran final").replace(/^T$/,"3.º y 4.º puesto"))}</span><span>${m.hora} · Mesa ${m.mesa}</span></div>${side(m.a,m.la,"a")}${side(m.b,m.lb,"b")}${tie?'<div style="padding:4px 10px"><span class="warn">Empate: falta la mano extra</span></div>':""}</div>`;
+  return `<div class="km ${cls}"><div class="h"><span>${esc(m.id.slice(1).replace("F","Gran final").replace(/^T$/,"3.º y 4.º puesto"))}</span><span>Mesa ${m.mesa}</span></div>${side(m.a,m.la,"a")}${side(m.b,m.lb,"b")}${tie?'<div style="padding:4px 10px"><span class="warn">Empate: falta la mano extra</span></div>':""}</div>`;
 }
 const ROUNDS=[["Cuartos",["C1","C2","C3","C4"]],["Semis",["S1","S2"]],["Final",["F","T"]]];
 function renderC(){
   const v=$("vc");const {M,ready,proj}=cup();
-  let h=`<h2>Cuadro de la copa</h2><p class="small">${ready?"Cargá los resultados y el cuadro avanza solo.":"Los cuartos se completan solos cuando estén cargados los 33 partidos de las fechas."}</p>`;
-  if(!ready&&valid()){h+=`<details class="zdet" style="margin-bottom:14px"><summary>Ver cómo quedarían los cuartos con la tabla de ahora</summary><div style="padding:10px 0;font-size:14px;display:grid;gap:6px">${Object.entries(proj).map(([k,t])=>`<div><b>${k}</b> · ${tfull(t[0])} contra ${tfull(t[1])}</div>`).join("")}</div></details>`}
+  let h=`<h2>Camino al campeón</h2><button class="btn y tvb" data-tv="cuadro">▶ Pantalla completa para la tele</button><p class="small">${ready?"El cuadro avanza solo con cada resultado.":"Mientras se juegan las fechas, el cuadro muestra quién estaría en cada lugar con la tabla de ahora."}</p><div class="scroll"><div style="min-width:760px">${bracketSVG()}</div></div><h2 style="font-size:20px">Cargar resultados de la copa</h2>`;
+  
   const auto=Math.max(0,ROUNDS.findIndex(r=>r[1].some(k=>{const m=M["K"+k];return !(m.a&&m.b&&done(m.id))})));
   const ri=selR??auto;
-  h+=`<div class="chips" role="tablist">${ROUNDS.map((r,i)=>`<button class="chip ${i===ri?"on":""}" data-r="${i}" role="tab" aria-selected="${i===ri}">${r[0]}<small>${M["K"+r[1][0]].hora}</small></button>`).join("")}</div>`;
+  h+=`<div class="chips" role="tablist">${ROUNDS.map((r,i)=>`<button class="chip ${i===ri?"on":""}" data-r="${i}" role="tab" aria-selected="${i===ri}">${r[0]}</button>`).join("")}</div>`;
   h+=`<div class="kgrid">${ROUNDS[ri][1].map(k=>kmHtml(M["K"+k],k==="F"?"final":"")).join("")}</div>`;
   if(winner(M.KF))h+=`<div class="champ">▶ Campeón 2026<br>${tname(winner(M.KF))}<br><span style="font-size:14px;font-weight:600">${esc(E[winner(M.KF)].join(" · "))}</span></div>`;
   const op=v.querySelector("details.zdet")?.open;v.innerHTML=h;if(op&&v.querySelector("details.zdet"))v.querySelector("details.zdet").open=true;
 }
+
+const shortName=x=>{const [s0,g0]=x.split(",").map(t=>t.trim());if(!g0)return x.replace(/\s*\(.*?\)/,"");const sw=s0.split(" ");const s1=["De","Del","Dos","Da"].includes(sw[0])?sw.slice(0,2).join(" "):sw[0];return g0.split(" ")[0]+" "+s1};
+const players=n=>n?E[n].map(shortName).join(" · "):"";
+const clip=(t,n)=>t.length>n?t.slice(0,n-1).trimEnd()+"…":t;
+function bracketSVG(){
+  const {M,ready,proj}=cup();
+  const W=280,H=110,X={CL:20,SL:330,F:640,SR:950,CR:1260};
+  const box=(m,x,cy,title,big)=>{
+    const y=cy-H/2;const r=R(m.id);const w=winner(m);const fin=big;
+    const pj=(k)=>{if(ready||!valid())return null;const t=proj[k];return t};
+    const row=(n,lab,s,yy,projN)=>{const won=w&&w===n;const sc=r&&Number.isInteger(r[s])?r[s]:"";
+      const nm=n?`Equipo ${n}`:lab;const sub=n?players(n):(projN?`Hoy: Equipo ${projN}`:"");
+      return `${won?`<rect x="${x+2}" y="${yy}" width="${W-4}" height="44" fill="#F4AF14"/>`:""}<text x="${x+12}" y="${yy+19}" class="${won?"bw":(n?"bt":"bl")}" font-size="${n?17:15}" font-weight="${n?800:600}">${esc(nm)}</text><text x="${x+12}" y="${yy+37}" class="${won?"bw":"bs"}" font-size="${n?11:13}" font-weight="${n?400:700}">${esc(clip(sub,40))}</text><text x="${x+W-14}" y="${yy+27}" text-anchor="end" class="${won?"bw":"bt"}" font-size="22" font-weight="800">${sc}</text>`};
+    const lab=m.id.slice(1);let pa=null,pb=null;if(!ready&&valid()&&proj[lab]){pa=proj[lab][0];pb=proj[lab][1]}
+    return `<g><rect x="${x}" y="${y}" width="${W}" height="${H}" class="${fin?"bfin":"bbox"}"/><rect x="${x}" y="${y}" width="${W}" height="22" class="${fin?"bhy":"bh"}"/><text x="${x+10}" y="${y+15}" font-size="12" font-weight="700" class="${fin?"bw":"bhy-t"}">${esc(title)}</text><text x="${x+W-10}" y="${y+15}" text-anchor="end" font-size="12" class="${fin?"bw":"bh-t"}">Mesa ${m.mesa}</text>${row(m.a,m.la,"a",y+22,pa)}<line x1="${x+10}" y1="${y+66}" x2="${x+W-10}" y2="${y+66}" class="bln" stroke-width="1"/>${row(m.b,m.lb,"b",y+66,pb)}</g>`};
+  const el=(x1,y1,x2,y2,ltr)=>{const xm=(x1+x2)/2;const a=ltr?`<polygon points="${x2},${y2} ${x2-9},${y2-6} ${x2-9},${y2+6}" fill="#F4AF14"/>`:`<polygon points="${x2},${y2} ${x2+9},${y2-6} ${x2+9},${y2+6}" fill="#F4AF14"/>`;return `<path d="M${x1} ${y1} H${xm} V${y2} H${x2}" fill="none" class="bln" stroke-width="2"/>${a}`};
+  let g="";
+  [["CL","Cuartos"],["SL","Semis"],["F","Final"],["SR","Semis"],["CR","Cuartos"]].forEach(([c,t])=>g+=`<text x="${X[c]+(c==="F"?W/2:0)}" y="40" ${c==="F"?'text-anchor="middle"':""} font-size="15" font-weight="800" class="bt" letter-spacing="1">${t.toUpperCase()}</text>`);
+  g+=el(X.CL+W,170,X.SL,330,true)+el(X.CL+W,490,X.SL,330,true)+el(X.CR,170,X.SR+W,330,false)+el(X.CR,490,X.SR+W,330,false)+el(X.SL+W,330,X.F,330,true)+el(X.SR,330,X.F+W,330,false);
+  g+=box(M.KC3,X.CL,170,"C3 · 2.º vs 7.º")+box(M.KC4,X.CL,490,"C4 · 3.º vs 6.º")+box(M.KC1,X.CR,170,"C1 · 1.º vs 8.º")+box(M.KC2,X.CR,490,"C2 · 4.º vs 5.º");
+  g+=box(M.KS2,X.SL,330,"Semi 2")+box(M.KS1,X.SR,330,"Semi 1")+box(M.KF,X.F,330,"GRAN FINAL · a 30",true)+box(M.KT,X.F,520,"3.º y 4.º puesto");
+  const ch=winner(M.KF);
+  g+=`<rect x="${X.F}" y="70" width="${W}" height="140" fill="#F4AF14"/><text x="${X.F+16}" y="100" font-size="15" font-weight="800" fill="#000">▶ CAMPEÓN 2026</text>${ch?`<text x="${X.F+16}" y="145" font-size="30" font-weight="800" fill="#000">Equipo ${ch}</text><text x="${X.F+16}" y="172" font-size="12.5" fill="#000">${esc(clip(players(ch),40))}</text>`:`<line x1="${X.F+16}" y1="150" x2="${X.F+W-16}" y2="150" stroke="#000" stroke-width="2"/><line x1="${X.F+16}" y1="185" x2="${X.F+W-16}" y2="185" stroke="#000" stroke-width="2"/>`}`;
+  return `<svg class="bk" viewBox="0 0 1560 600" width="100%" role="img" aria-label="Camino al campeón" style="display:block;font-family:Poppins,sans-serif">${g}</svg>`;
+}
+function tvTable(){
+  if(!valid())return `<p style="font-size:3vh">Primero hay que sortear el fixture.</p>`;
+  const tb=table();const zd=zoneDone();
+  return `<table class="tvt"><tr><th>#</th><th style="text-align:start">Equipo</th><th style="text-align:start">Jugadores</th><th>PJ</th><th>PG</th><th>PP</th><th>Dif</th><th>PF</th></tr>${tb.map((r,i)=>`<tr class="${i<8?"q":""} ${i===7?"cut":""} ${zd&&i>=8?"out":""}"><td>${i+1}</td><td class="n"><b>Equipo ${r.n}</b></td><td class="n pl">${esc(players(r.n))}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td><td>${r.pf}</td></tr>`).join("")}</table>`;
+}
+let TV=null;
+function renderTV(){const o=$("tv");if(!TV){o.hidden=true;return}o.hidden=false;
+  const ms=zoneMatches();const nd=ms.filter(m=>done(m.id)).length;
+  o.innerHTML=`<div class="tvh"><div><p class="vol">▶ TORNEO DE TRUCO · IMS 2026</p><h1>${TV==="tabla"?'Tabla <span>general</span>':'Camino al <span>campeón</span>'}</h1></div><div class="tvr"><p>${TV==="tabla"?(zoneDone()?"Fechas terminadas · pasan los 8 primeros":`${nd}/33 partidos jugados · pasan los 8 primeros`):"Se actualiza en vivo"}</p><button class="btn" id="tvx">Salir</button></div></div><div class="tvb2">${TV==="tabla"?tvTable():bracketSVG()}</div>`;}
+function openTV(k){TV=k;renderTV();const o=$("tv");try{if(o.requestFullscreen)o.requestFullscreen().catch(()=>{})}catch(e){}history.replaceState(null,"","#tv-"+k)}
+function closeTV(){TV=null;renderTV();try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}history.replaceState(null,"",location.pathname+location.search+"#"+(lastTab||"zonas"));route()}
+let lastTab="zonas";
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tv]");if(b){openTV(b.dataset.tv);return}if(e.target.id==="tvx")closeTV()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&TV&&!document.fullscreenElement)closeTV()});
 function stats(){
   const ms=zoneMatches();$("stZ").textContent=`${ms.filter(m=>done(m.id)).length}/33`;
   const {M}=cup();const ks=Object.values(M);$("stK").textContent=`${ks.filter(m=>m.a&&m.b&&done(m.id)).length}/8`;
@@ -286,7 +334,7 @@ function stats(){
     if(now==="Copa"){now=["KC1","KC2","KC3","KC4"].some(k=>!done(k))?"Cuartos":["KS1","KS2"].some(k=>!done(k))?"Semis":!done("KF")?"Final":"Terminado"}}
   $("stN").textContent=now;
 }
-function render(){const a=document.activeElement;const key=a&&a.dataset&&a.dataset.id?a.dataset.id+a.dataset.s:null;renderZ();renderT();renderC();stats();search();
+function render(){renderTV();const a=document.activeElement;const key=a&&a.dataset&&a.dataset.id?a.dataset.id+a.dataset.s:null;renderZ();renderT();renderC();stats();search();
   if(key){const el=document.querySelector(`input[data-id="${key.slice(0,-1)}"][data-s="${key.slice(-1)}"]`);if(el)el.focus()}}
 function search(){
   const q=$("q").value.trim().toLowerCase();const out=$("hits");if(!q){out.innerHTML="";return}
@@ -294,12 +342,12 @@ function search(){
   if(!ns.length){out.innerHTML=`<div class="hit">No hay coincidencias.</div>`;return}
   const ms=zoneMatches();const {M}=cup();
   out.innerHTML=ns.map(n=>{const z=valid();
-    const mine=ms.filter(m=>m.a===n||m.b===n).map(m=>`Fecha ${m.f+1} (${HORA[m.f]}, mesa ${m.mesa}) contra ${tname(m.a===n?m.b:m.a)}${done(m.id)?(winner(m)===n?" · ganó":" · perdió"):""}`);
-    const ko=Object.values(M).filter(m=>m.a===n||m.b===n).map(m=>`${m.id.slice(1)} (${m.hora}, mesa ${m.mesa})`);
+    const mine=ms.filter(m=>m.a===n||m.b===n).map(m=>`Fecha ${m.f+1} (mesa ${m.mesa}) contra ${tname(m.a===n?m.b:m.a)}${done(m.id)?(winner(m)===n?" · ganó":" · perdió"):""}`);
+    const ko=Object.values(M).filter(m=>m.a===n||m.b===n).map(m=>`${m.id.slice(1)} (mesa ${m.mesa})`);
     return `<div class="hit"><b>${tname(n)}</b>: ${esc(E[n].join(" · "))}<br>${z?`${esc(mine.join(" · "))}${ko.length?"<br>Copa: "+esc(ko.join(" · ")):""}`:"Fixture sin sortear todavía."}</div>`}).join("");
 }
-function route(){const h=(location.hash||"#zonas").slice(1);const m={zonas:"vz",tablas:"vt",cuadro:"vc",cronograma:"vk",reglas:"vr"};const k=m[h]?h:"zonas";
-  Object.entries(m).forEach(([n,id])=>{$(id).hidden=n!==k});$("tz").classList.toggle("on",k==="zonas");$("tt").classList.toggle("on",k==="tablas");$("tc").classList.toggle("on",k==="cuadro");$("tr").classList.toggle("on",k==="reglas");$("tk").classList.toggle("on",k==="cronograma")}
+function route(){const h0=(location.hash||"#zonas").slice(1);if(h0.startsWith("tv-")){TV=h0.slice(3)==="tabla"?"tabla":"cuadro";renderTV();return}const h=h0;lastTab=h;const m={zonas:"vz",tablas:"vt",cuadro:"vc",cronograma:"vk",reglas:"vr"};const k=m[h]?h:"zonas";
+  Object.entries(m).forEach(([n,id])=>{$(id).hidden=n!==k});$("tz").classList.toggle("on",k==="zonas");$("tt").classList.toggle("on",k==="tablas");$("tc").classList.toggle("on",k==="cuadro");$("tr").classList.toggle("on",k==="reglas")}
 
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 const API="https://script.google.com/macros/s/AKfycbzxK0r-XSA2s7RjqjbZPHtWQqUwBqmG7mGGN18LmwEm21Rz3Wc5xnM6w2SEXDybssT7PQ/exec";
@@ -348,34 +396,6 @@ document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||!t.datase
   if(g.a==null||g.b==null||isNaN(g.a)||isNaN(g.b)){if(R(id))return;S.res[id]={a:g.a,b:g.b};return}
   setRes(id,{a:g.a,b:g.b,t:Date.now()});});
 $("q").addEventListener("input",search);
-const CRONO=[
-["13:45","14:00","Acreditación","Cada equipo avisa en la mesa de control que llegó completo.","—","—"],
-["14:00","14:10","Bienvenida y reglas","Presentación del torneo, reglas principales y premios.","—","—"],
-["14:10","14:28","Fecha 1 · juego","Aviso a las 14:25. Timbre final a las 14:28.","11","1 a 6"],
-["14:28","14:32","Fecha 1 · carga y cambio","Se cargan los resultados y los equipos pasan a su próximo partido.","—","—"],
-["14:32","14:50","Fecha 2 · juego","Aviso a las 14:47. Timbre final a las 14:50.","11","1 a 6"],
-["14:50","14:54","Fecha 2 · carga y cambio","Se cargan los resultados.","—","—"],
-["14:54","15:12","Fecha 3 · juego","Aviso a las 15:09. Timbre final a las 15:12.","11","1 a 6"],
-["15:12","15:20","Cierre de la tabla","Se cargan los últimos resultados, se resuelven los empates y se muestran los cuartos en la TV.","—","—"],
-["15:20","15:38","Cuartos · juego","Aviso a las 15:35. Timbre final a las 15:38.","4","1 y 2"],
-["15:38","15:42","Cuartos · carga y cambio","Se cargan los resultados y el cuadro avanza.","—","—"],
-["15:42","16:00","Semis · juego","Aviso a las 15:57. Timbre final a las 16:00.","2","1"],
-["16:00","16:08","Preparación de la final","Se arma la mesa 1 frente a la TV y se presenta a los finalistas.","—","—"],
-["16:08","16:43","Gran final y 3.º puesto","Final a 30 con pica pica en la mesa 1, con 35 minutos de límite. El 3.º puesto se juega a 15 en la mesa 2, de 16:08 a 16:26.","2","1 y 2"],
-["16:45","16:55","Premios y foto","Entrega de premios y foto de los campeones.","—","—"]];
-const mins=h=>{const [a,b]=h.split(":").map(Number);return a*60+b};
-function renderK(){
-  const now=new Date();const isDay=now.getFullYear()===2026&&now.getMonth()===11&&now.getDate()===18;const nm=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
-  const cur=isDay?CRONO.findIndex(r=>nm>=mins(r[0])&&nm<mins(r[1])):-1;
-  $("crono").innerHTML=`<tr><th>Desde</th><th>Hasta</th><th>Duración</th><th style="text-align:start">Qué pasa</th><th>Partidos a la vez</th><th>Mesas</th></tr>`+CRONO.map((r,i)=>`<tr class="${i===cur?"q":""}"><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${mins(r[1])-mins(r[0])} min</td><td class="n"><b>${esc(r[2])}</b><br><span class="small">${esc(r[3])}</span></td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join("");
-  let msg;
-  if(!isDay){msg="El reloj se activa el viernes 18 de diciembre.";$("stR").textContent="—";$("stRt").textContent="reloj del torneo"}
-  else if(cur<0){const nx=CRONO.find(r=>mins(r[0])>nm);msg=nx?`Próximo: ${nx[2]} a las ${nx[0]}.`:"El torneo terminó.";$("stR").textContent=nx?nx[0]:"Fin";$("stRt").textContent=nx?nx[2]:"torneo terminado"}
-  else{const r=CRONO[cur];const left=Math.max(0,mins(r[1])*60-(now.getHours()*3600+now.getMinutes()*60+now.getSeconds()));const mm=String(Math.floor(left/60)).padStart(2,"0"),ss=String(left%60).padStart(2,"0");
-    msg=`Ahora: ${r[2]}, hasta las ${r[1]}. Faltan ${mm}:${ss}.`;$("stR").textContent=`${mm}:${ss}`;$("stRt").textContent=r[2]}
-  $("nowbox").innerHTML=`<p style="background:#000;color:#fff;padding:12px 16px;font-weight:700;margin:0 0 14px">${esc(msg)}</p>`;
-}
-renderK();setInterval(renderK,1000);
 const tip=$("tip");
 function showTip(el){const n=el.dataset.n;tip.innerHTML=`<b>${tname(n)}</b>${E[n].map(esc).join("<br>")}`;tip.style.display="block";const r=el.getBoundingClientRect();const w=tip.offsetWidth,h=tip.offsetHeight;let x=Math.max(8,Math.min(r.left,innerWidth-w-8));let y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;tip.style.left=x+"px";tip.style.top=y+"px"}
 const hideTip=()=>{tip.style.display="none"};
