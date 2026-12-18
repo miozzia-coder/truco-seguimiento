@@ -241,7 +241,11 @@ function table(){
   return arr;
 }
 const pct=r=>r.pj?Math.round(100*r.pg/r.pj)+"%":"–";
-const showQ=(r,i,zd)=>zd&&i<8?Object.assign({},r,{pj:3,pg:3}):r;
+function viewTable(zd){const t=table();if(!zd)return t;
+  const top=t.slice(0,8).map(r=>Object.assign({},r,{pj:3,pg:3}));
+  const pc=r=>r.pj?r.pg/r.pj:0,dv=r=>r.pj?(r.pf-r.pc)/r.pj:0,fv=r=>r.pj?r.pf/r.pj:0;
+  const rest=t.slice(8).map(r=>r.pj===2?Object.assign({},r,{pj:3,pg:r.pg+1}):r).sort((p,q)=>pc(q)-pc(p)||dv(q)-dv(p)||fv(q)-fv(p));
+  return top.concat(rest)}
 const zoneDone=()=>{const ms=zoneMatches();return ms.length>0&&ms.every(m=>done(m.id))};
 function cupTeams(){
   const p=table().map(r=>r.n);
@@ -286,7 +290,7 @@ function renderT(){
   const zd=zoneDone();
   const row=(r,i,q,out)=>`<tr class="${q?"q":""} ${out?"out":""}"><td>${i}</td><td class="n">${tfull(r.n)}${r.tie&&(i===8)?' <span class="tag">Empate: sorteo</span>':""}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td>${pct(r)}</td><td class="hm">${r.pf}</td><td class="hm">${r.pc}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td><td><b>${mesaDe(r.n)}</b></td></tr>`;
   const head=`<tr><th>#</th><th style="text-align:start">Equipo</th><th>PJ</th><th>PG</th><th>PP</th><th>% G</th><th class="hm">PF</th><th class="hm">PC</th><th>Dif</th><th>Mesa</th></tr>`;
-  v.innerHTML=`<h2>Tabla general</h2><button class="btn y tvb" data-tv="tabla">▶ Pantalla completa para la tele</button><p class="small">${zd?"Fechas terminadas.":`Tabla en vivo: cambia con cada resultado. La columna Mesa es la de la fecha ${curF()+1}.`} Pasan a cuartos los 8 primeros (marcados en amarillo).</p><div class="zcard"><div class="scroll"><table>${head}${table().map((r,i)=>row(showQ(r,i,zd),i+1,i<8,zd&&i>=8)).join("")}</table></div></div>`;
+  v.innerHTML=`<h2>Tabla general</h2><button class="btn y tvb" data-tv="tabla">▶ Pantalla completa para la tele</button><p class="small">${zd?"Fechas terminadas.":`Tabla en vivo: cambia con cada resultado. La columna Mesa es la de la fecha ${curF()+1}.`} Pasan a cuartos los 8 primeros (marcados en amarillo).</p><div class="zcard"><div class="scroll"><table>${head}${viewTable(zd).map((r,i)=>row(r,i+1,i<8,zd&&i>=8)).join("")}</table></div></div>`;
 }
 function kmHtml(m,cls=""){
   const lock=!(m.a&&m.b);const w=winner(m);const r=R(m.id);const tie=r&&Number.isInteger(r.a)&&r.a===r.b;
@@ -332,8 +336,8 @@ function bracketSVG(){
 }
 function tvTable(){
   if(!valid())return `<p style="font-size:3vh">Primero hay que sortear el fixture.</p>`;
-  const tb=table();const zd=zoneDone();
-  return `<table class="tvt"><tr><th>#</th><th style="text-align:start">Equipo</th><th style="text-align:start">Jugadores</th><th>PJ</th><th>PG</th><th>PP</th><th>% G</th><th>Dif</th><th>PF</th><th>Mesa</th></tr>${tb.map((r0,i)=>{const r=showQ(r0,i,zd);return `<tr class="${i<8?"q":""} ${i===7?"cut":""} ${zd&&i>=8?"out":""}"><td>${i+1}</td><td class="n"><b>Equipo ${r.n}</b></td><td class="n pl">${esc(players(r.n))}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td>${pct(r)}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td><td>${r.pf}</td><td class="ms">${mesaDe(r.n)}</td></tr>`}).join("")}</table>`;
+  const zd=zoneDone();const tb=viewTable(zd);
+  return `<table class="tvt"><tr><th>#</th><th style="text-align:start">Equipo</th><th style="text-align:start">Jugadores</th><th>PJ</th><th>PG</th><th>PP</th><th>% G</th><th>Dif</th><th>PF</th><th>Mesa</th></tr>${tb.map((r,i)=>{return `<tr class="${i<8?"q":""} ${i===7?"cut":""} ${zd&&i>=8?"out":""}"><td>${i+1}</td><td class="n"><b>Equipo ${r.n}</b></td><td class="n pl">${esc(players(r.n))}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td>${pct(r)}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td><td>${r.pf}</td><td class="ms">${mesaDe(r.n)}</td></tr>`}).join("")}</table>`;
 }
 let TV=null,TVF=null;
 function tvMesas(){
