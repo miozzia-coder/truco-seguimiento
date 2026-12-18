@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://miozzia-coder.github.io/truco-seguimiento/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
-<meta name="claude:search" content="Herramienta para la mesa de control de un torneo de truco de 22 equipos: sorteo del fixture, carga de resultados por fecha, tabla general calculada sola, cuadro de cuartos a la final, cronograma y reglamento.">
+<meta name="claude:search" content="Herramienta para la mesa de control de un torneo de truco de 23 equipos: sorteo del fixture, carga de resultados por fecha, tabla general calculada sola, cuadro de cuartos a la final, cronograma y reglamento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -119,7 +119,7 @@ h2{font-size:26px;line-height:1.1;margin:26px 0 12px;font-weight:800}
 #tv .bk .bh{fill:#222}
 .tvt{width:100%;height:100%;font-size:2.35vh;border-collapse:collapse}
 .tvt th{font-size:1.7vh;background:#F4AF14;color:#000;padding:.5vh .6vw}
-.tvt td{padding:0 .6vw;border-bottom:1px solid #444;color:#fff;height:calc((100vh - 16vh)/23)}
+.tvt td{padding:0 .6vw;border-bottom:1px solid #444;color:#fff;height:calc((100vh - 16vh)/24)}
 .tvt td.pl{color:#bdbdbd;font-size:1.9vh}
 .tvt tr.q td:first-child{box-shadow:inset .6vw 0 0 #F4AF14;font-weight:800}
 .tvt tr.cut td{border-bottom:.4vh solid #F4AF14}
@@ -132,12 +132,12 @@ h2{font-size:26px;line-height:1.1;margin:26px 0 12px;font-weight:800}
 <section id="vk" hidden></section>
 <section id="vr" hidden>
 <h2>Formato y horario</h2>
-<p>Juegan 22 equipos de 3. Primero hay 3 fechas: en cada fecha juegan los 22 equipos a la vez y nadie repite rival. Con los resultados se arma una tabla general. Los 8 mejores pasan a cuartos y desde ahí es eliminación directa hasta la final.</p>
+<p>Juegan 23 equipos de 3. Primero hay 3 fechas: en cada fecha juegan 22 equipos a la vez en las 11 mesas, queda un equipo libre (distinto en cada fecha) y nadie repite rival. Con los resultados se arma una tabla general. Los 8 mejores pasan a cuartos y desde ahí es eliminación directa hasta la final.</p>
 <h2>Duración de los partidos</h2>
 <p>Cada partido dura <b>18 minutos de juego</b>. A los 15 minutos suena un aviso y a los 18 el timbre final: se termina la mano que se está jugando y gana el que va arriba. Después hay <b>4 minutos</b> para cargar el resultado y cambiar de mesa. La gran final es a 30 puntos con pica pica y 35 minutos de límite.</p>
 <h2>Quiénes pasan a cuartos</h2>
-<p>Pasan los 8 primeros de la tabla general. Quedan afuera 14 equipos.</p>
-<p>Para ordenar la tabla se mira, en este orden: partidos ganados, diferencia de puntos, puntos a favor, el resultado entre los empatados y, si siguen iguales, sorteo.</p>
+<p>Pasan los 8 primeros de la tabla general. Quedan afuera 15 equipos.</p>
+<p>Como 3 equipos juegan un partido menos por la fecha libre, la tabla se ordena por promedio, en este orden: porcentaje de partidos ganados, diferencia de puntos por partido, puntos a favor por partido, el resultado entre los empatados y, si siguen iguales, sorteo.</p>
 <p>Cruces de cuartos: 1.º contra 8.º, 4.º contra 5.º, 2.º contra 7.º y 3.º contra 6.º. En semis se cruzan los ganadores de los dos primeros y los de los dos últimos.</p>
 <h2>Qué hace la mesa de control</h2>
 <div class="zgrid">
@@ -191,15 +191,17 @@ tr.out td{color:var(--soft);text-decoration:line-through}
 
 <script>
 {
-const E0={"1": ["DÍAZ, LUCAS CESAR", "INSAURRALDE, LUCAS IGNACIO", "JIMENEZ, PABLO GABRIEL"], "2": ["TUGAS, LUCAS DAMIÁN", "SPOSETTI, JUAN CRUZ", "ESTEVEZ, NICOLAS DAMIAN"], "3": ["PRIETO ZELAYA, DIEGO FERNANDO", "ZELAYA FLORENTIN, GUILLERMO GABRIEL", "RAMIREZ ROTELA, RAMÓN"], "4": ["DOVAL, NOLBERTO NATHANIEL", "DE OLIVEIRA CARDOZO, FRANCISCO AGUSTIN NATANAEL", "MANSILLA, MARIO VICTORINO"], "5": ["CEPEDA, GERMAN ARIEL", "DE ASSIS, ALEJANDRO JUNIOR", "ALFANO, CRISTIAN EMILIO MARCELO"], "6": ["ACOSTA VILLALBA, ANIBAL DAVID", "DIAZ OSORIO, JORGE", "DÍAZ OSORIO, FABIO EUGENIO"], "7": ["VERA, NICOLAS EMMANUEL", "ACOSTA MELGAREJO, HIRAM RENE", "QUINTANA SAMANIEGO, JULIO CESAR"], "8": ["MOSCARELLA, GASTON", "SWIECZEWSKI, TOMAS MARIA", "PRIETO ZELAYA, VICTOR RENE"], "9": ["AQUINO NUÑEZ, EZEQUIEL", "MONDRAGON, VICTOR EZEQUIEL", "BOGADO MEDINA, MIGUEL JEREMIAS"], "10": ["TONIZZO, CATERINA", "BONFIL, LUCILA", "ROMERO, FRANCISCO TADEO"], "11": ["LIMA, LAUTARO GABRIEL", "ZELAYA, LUIS GILBERTO", "VIQUE, ALVARO DANIEL"], "12": ["LARROZA AQUINO, LUIS ALBERTO", "BELÉN, LUCIANO DANIEL", "QUIROGA, FACUNDO RUBEN"], "13": ["PRIVITELLO, EZEQUIEL GERMAN", "CASTEL, LUCAS NAHUEL", "ALMIRON MARTINEZ, ENZO RICARDO"], "14": ["LUCERO, MATIAS AGUSTIN", "ROLON BENITEZ, EMANUEL GUADALUPE", "CAVIGLIONE D'AMICO, AGUSTIN"], "15": ["PRELATO, NICOLAS ESTEBAN", "RYSZEZUK, DEBORA", "GIMENEZ, FAVIO ADRIAN"], "16": ["GUERRERO, TOMAS", "SVERLOF, SANTIAGO", "GUERRERO, LUCAS"], "17": ["IGLESIAS, NELSON JOAQUIN (externo)", "IGLESIAS, MARCOS ANTONIO", "ALONSO, ADRIAN IGNACIO"], "18": ["DOS SANTOS, VICTOR ARTURO", "PRIETO ZELAYA, FRANCISCO FABIAN", "BENITEZ MARTINEZ, FREDYS RAMON"], "19": ["GARCÍA CAURURO, NIXON JUSTO", "DE OLIVEIRA GALLO, JOSE GERVACIO", "BIERA OLIVERA, IVAN EMANUEL"], "20": ["ALAIS, NICOLAS GUILLERMO", "ABBATTISTA POSSE, DIEGO", "LORENZO GONZALEZ, JAVIER IGNACIO"], "21": ["GUZMAN, DIEGO SEBASTIAN", "ORUE, EZEQUIEL", "ALCACER MACKINLAY, BAUTISTA"], "22": ["KESSLER, RAFAEL VILMAR", "PONCE, ARIEL SEBASTIAN", "GAONA, ARIEL"]};
+const E0={"1": ["DÍAZ, LUCAS CESAR", "INSAURRALDE, LUCAS IGNACIO", "JIMENEZ, PABLO GABRIEL"], "2": ["TUGAS, LUCAS DAMIÁN", "SPOSETTI, JUAN CRUZ", "ESTEVEZ, NICOLAS DAMIAN"], "3": ["PRIETO ZELAYA, DIEGO FERNANDO", "ZELAYA FLORENTIN, GUILLERMO GABRIEL", "RAMIREZ ROTELA, RAMÓN"], "4": ["DOVAL, NOLBERTO NATHANIEL", "DE OLIVEIRA CARDOZO, FRANCISCO AGUSTIN NATANAEL", "MANSILLA, MARIO VICTORINO"], "5": ["CEPEDA, GERMAN ARIEL", "DE ASSIS, ALEJANDRO JUNIOR", "ALFANO, CRISTIAN EMILIO MARCELO"], "6": ["ACOSTA VILLALBA, ANIBAL DAVID", "DIAZ OSORIO, JORGE", "DÍAZ OSORIO, FABIO EUGENIO"], "7": ["VERA, NICOLAS EMMANUEL", "ACOSTA MELGAREJO, HIRAM RENE", "QUINTANA SAMANIEGO, JULIO CESAR"], "8": ["MOSCARELLA, GASTON", "SWIECZEWSKI, TOMAS MARIA", "PRIETO ZELAYA, VICTOR RENE"], "9": ["AQUINO NUÑEZ, EZEQUIEL", "MONDRAGON, VICTOR EZEQUIEL", "BOGADO MEDINA, MIGUEL JEREMIAS"], "10": ["TONIZZO, CATERINA", "BONFIL, LUCILA", "ROMERO, FRANCISCO TADEO"], "11": ["LIMA, LAUTARO GABRIEL", "ZELAYA, LUIS GILBERTO", "VIQUE, ALVARO DANIEL"], "12": ["LARROZA AQUINO, LUIS ALBERTO", "BELÉN, LUCIANO DANIEL", "QUIROGA, FACUNDO RUBEN"], "13": ["PRIVITELLO, EZEQUIEL GERMAN", "CASTEL, LUCAS NAHUEL", "ALMIRON MARTINEZ, ENZO RICARDO"], "14": ["LUCERO, MATIAS AGUSTIN", "ROLON BENITEZ, EMANUEL GUADALUPE", "CAVIGLIONE D'AMICO, AGUSTIN"], "15": ["PRELATO, NICOLAS ESTEBAN", "RYSZEZUK, DEBORA", "GIMENEZ, FAVIO ADRIAN"], "16": ["GUERRERO, TOMAS", "SVERLOF, SANTIAGO", "GUERRERO, LUCAS"], "17": ["IGLESIAS, NELSON JOAQUIN (externo)", "IGLESIAS, MARCOS ANTONIO", "ALONSO, ADRIAN IGNACIO"], "18": ["DOS SANTOS, VICTOR ARTURO", "PRIETO ZELAYA, FRANCISCO FABIAN", "BENITEZ MARTINEZ, FREDYS RAMON"], "19": ["GARCÍA CAURURO, NIXON JUSTO", "DE OLIVEIRA GALLO, JOSE GERVACIO", "BIERA OLIVERA, IVAN EMANUEL"], "20": ["ALAIS, NICOLAS GUILLERMO", "ABBATTISTA POSSE, DIEGO", "LORENZO GONZALEZ, JAVIER IGNACIO"], "21": ["GUZMAN, DIEGO SEBASTIAN", "ORUE, EZEQUIEL", "ALCACER MACKINLAY, BAUTISTA"], "22": ["KESSLER, RAFAEL VILMAR", "PONCE, ARIEL SEBASTIAN", "GAONA, ARIEL"], "23": ["CADONI, BRAIAN EZEQUIEL", "FERNANDEZ, WALTER", "ROJAS, ENRIQUE FABIAN"]};
 const tc=x=>x.toLowerCase().replace(/(^|[\s,'(-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace("(Externo)","(externo)");
 const E={};Object.keys(E0).forEach(k=>E[k]=E0[k].map(tc));
 const Z=["L"];
 const HORA=["14:10","14:32","14:54"];
 const NF=3;
 const MS=["1","2","3","4","5","6","7","8","9","10","11"];
-const FX=[0,1,2].map(r=>{const p=[[21,r]];for(let i=1;i<=10;i++)p.push([(r+i)%21,(r-i+21)%21]);return p});
-const valid=()=>!!(S.zonas&&Array.isArray(S.zonas.L)&&S.zonas.L.length===22);
+const NT=23;
+const FX=[0,1,2].map(r=>{const p=[];for(let i=1;i<=11;i++)p.push([(r+i)%NT,(r-i+NT)%NT]);return p});
+const LIB=[0,1,2];
+const valid=()=>!!(S.zonas&&Array.isArray(S.zonas.L)&&S.zonas.L.length===NT);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 let S={zonas:null,res:{}},db=null,LS="truco26-seguimiento",pendingConfirm=false;
@@ -222,10 +224,12 @@ function table(){
   zoneMatches().filter(m=>done(m.id)).forEach(m=>{const r=R(m.id);const A=st[m.a],B=st[m.b];A.pj++;B.pj++;A.pf+=r.a;A.pc+=r.b;B.pf+=r.b;B.pc+=r.a;(r.a>r.b?A:B).pg++;});
   const h2h=(x,y)=>{let s=0;zoneMatches().filter(m=>done(m.id)&&((m.a===x&&m.b===y)||(m.a===y&&m.b===x))).forEach(m=>{s+=winner(m)===x?1:-1});return s};
   const arr=Object.values(st);
-  arr.sort((p,q)=>q.pg-p.pg||(q.pf-q.pc)-(p.pf-p.pc)||q.pf-p.pf||-h2h(p.n,q.n)||0);
-  arr.forEach((r,i)=>{const nx=arr[i+1];r.tie=nx&&nx.pg===r.pg&&nx.pf-nx.pc===r.pf-r.pc&&nx.pf===r.pf&&h2h(r.n,nx.n)===0&&r.pj>0;});
+  const pc=r=>r.pj?r.pg/r.pj:0,dv=r=>r.pj?(r.pf-r.pc)/r.pj:0,fv=r=>r.pj?r.pf/r.pj:0;
+  arr.sort((p,q)=>pc(q)-pc(p)||dv(q)-dv(p)||fv(q)-fv(p)||-h2h(p.n,q.n)||0);
+  arr.forEach((r,i)=>{const nx=arr[i+1];r.tie=nx&&pc(nx)===pc(r)&&dv(nx)===dv(r)&&fv(nx)===fv(r)&&h2h(r.n,nx.n)===0&&r.pj>0;});
   return arr;
 }
+const pct=r=>r.pj?Math.round(100*r.pg/r.pj)+"%":"–";
 const zoneDone=()=>{const ms=zoneMatches();return ms.length>0&&ms.every(m=>done(m.id))};
 function cupTeams(){
   const p=table().map(r=>r.n);
@@ -251,7 +255,7 @@ let selF=null,selR=null;
 function curF(){const ms=zoneMatches();for(let f=0;f<NF;f++){if(ms.some(m=>m.f===f&&!done(m.id)))return f}return NF-1}
 function renderZ(){
   const v=$("vz");
-  if(!valid()){v.innerHTML=`<h2>Sorteo del fixture</h2>${S.zonas?'<p class="warn" style="display:inline-block;font-size:14px;padding:4px 8px">El sorteo guardado es del formato anterior, por zonas. Hay que hacerlo de nuevo.</p>':""}<p>El sorteo arma las 3 fechas con los 22 equipos: en cada fecha juegan todos a la vez y nadie repite rival.</p>${KEY?'<button class="btn y" id="draw">Sortear fixture</button>':'<p class="small">Para sortear, ingresá la clave de la organización arriba.</p>'}`;return;}
+  if(!valid()){v.innerHTML=`<h2>Sorteo del fixture</h2>${S.zonas?'<p class="warn" style="display:inline-block;font-size:14px;padding:4px 8px">El sorteo guardado es de 22 equipos. Hay que sortear de nuevo con los 23.</p>':""}<p>El sorteo arma las 3 fechas con los 23 equipos: en cada fecha juegan 22 a la vez, uno queda libre y nadie repite rival.</p>${KEY?'<button class="btn y" id="draw">Sortear fixture</button>':'<p class="small">Para sortear, ingresá la clave de la organización arriba.</p>'}`;return;}
   const anyRes=Object.keys(S.res).length>0;const ms=zoneMatches();
   const f=selF??curF();
   let h=`<h2>Fechas</h2><div class="chips" role="tablist">${[0,1,2].map(i=>{const fm=ms.filter(m=>m.f===i);const ok=fm.every(m=>done(m.id));return `<button class="chip ${i===f?"on":""}" data-f="${i}" role="tab" aria-selected="${i===f}">Fecha ${i+1}<small>${ok?"lista":"&nbsp;"}</small></button>`}).join("")}</div>`;
@@ -259,7 +263,7 @@ function renderZ(){
   h+=`<div class="fecha"><p><span>Fecha ${f+1}</span><span>${nd}/${fm.length} cargados</span></p>`;
   h+=fm.map(m=>{const r=R(m.id);const tie=r&&Number.isInteger(r.a)&&r.a===r.b;const w=winner(m);
     return `<div class="mrow"><div class="mh"><span>Mesa ${m.mesa}</span><span></span></div><div class="mline"><span class="t1 ${w===m.a?"win":""}">${tfull(m.a)}</span>${scoreInputs(m.id,m.a,m.b)}<span class="t2 ${w===m.b?"win":""}">${tfull(m.b)}</span></div>${tie?'<div class="tiebox"><span class="warn">Empate: falta la mano extra</span></div>':""}</div>`}).join("");
-  h+=`<div class="rest">Juegan los 22 equipos. Nadie descansa.</div></div>`;
+  h+=`<div class="rest">Libre en esta fecha: ${tfull(S.zonas.L[LIB[f]])}.</div></div>`;
   h+=(anyRes||!KEY)?`<p class="small">${anyRes?"El sorteo ya no se puede rehacer porque hay resultados cargados.":""}</p>`:`<details class="zdet"><summary>Rehacer el sorteo</summary><button class="btn" id="redo">Rehacer sorteo</button><div id="confirm"><p style="margin:0 0 10px">¿Rehacer el sorteo? Cambian todos los partidos.</p><button class="btn y" id="redoYes">Sí, rehacer</button> <button class="btn" id="redoNo">Cancelar</button></div></details>`;
   const open=v.querySelector("details.zdet")?.open;
   v.innerHTML=h;if(open&&v.querySelector("details.zdet"))v.querySelector("details.zdet").open=true;
@@ -267,8 +271,8 @@ function renderZ(){
 function renderT(){
   const v=$("vt");if(!valid()){v.innerHTML=`<h2>Tabla general</h2><p>Primero hay que sortear el fixture.</p>`;return;}
   const zd=zoneDone();
-  const row=(r,i,q,out)=>`<tr class="${q?"q":""} ${out?"out":""}"><td>${i}</td><td class="n">${tfull(r.n)}${r.tie&&(i===8)?' <span class="tag">Empate: sorteo</span>':""}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td class="hm">${r.pf}</td><td class="hm">${r.pc}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td></tr>`;
-  const head=`<tr><th>#</th><th style="text-align:start">Equipo</th><th>PJ</th><th>PG</th><th>PP</th><th class="hm">PF</th><th class="hm">PC</th><th>Dif</th></tr>`;
+  const row=(r,i,q,out)=>`<tr class="${q?"q":""} ${out?"out":""}"><td>${i}</td><td class="n">${tfull(r.n)}${r.tie&&(i===8)?' <span class="tag">Empate: sorteo</span>':""}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td>${pct(r)}</td><td class="hm">${r.pf}</td><td class="hm">${r.pc}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td></tr>`;
+  const head=`<tr><th>#</th><th style="text-align:start">Equipo</th><th>PJ</th><th>PG</th><th>PP</th><th>% G</th><th class="hm">PF</th><th class="hm">PC</th><th>Dif</th></tr>`;
   v.innerHTML=`<h2>Tabla general</h2><button class="btn y tvb" data-tv="tabla">▶ Pantalla completa para la tele</button><p class="small">${zd?"Fechas terminadas.":"Tabla en vivo: cambia con cada resultado."} Pasan a cuartos los 8 primeros (marcados en amarillo).</p><div class="zcard"><div class="scroll"><table>${head}${table().map((r,i)=>row(r,i+1,i<8,zd&&i>=8)).join("")}</table></div></div>`;
 }
 function kmHtml(m,cls=""){
@@ -316,7 +320,7 @@ function bracketSVG(){
 function tvTable(){
   if(!valid())return `<p style="font-size:3vh">Primero hay que sortear el fixture.</p>`;
   const tb=table();const zd=zoneDone();
-  return `<table class="tvt"><tr><th>#</th><th style="text-align:start">Equipo</th><th style="text-align:start">Jugadores</th><th>PJ</th><th>PG</th><th>PP</th><th>Dif</th><th>PF</th></tr>${tb.map((r,i)=>`<tr class="${i<8?"q":""} ${i===7?"cut":""} ${zd&&i>=8?"out":""}"><td>${i+1}</td><td class="n"><b>Equipo ${r.n}</b></td><td class="n pl">${esc(players(r.n))}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td><td>${r.pf}</td></tr>`).join("")}</table>`;
+  return `<table class="tvt"><tr><th>#</th><th style="text-align:start">Equipo</th><th style="text-align:start">Jugadores</th><th>PJ</th><th>PG</th><th>PP</th><th>% G</th><th>Dif</th><th>PF</th></tr>${tb.map((r,i)=>`<tr class="${i<8?"q":""} ${i===7?"cut":""} ${zd&&i>=8?"out":""}"><td>${i+1}</td><td class="n"><b>Equipo ${r.n}</b></td><td class="n pl">${esc(players(r.n))}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td>${pct(r)}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td><td>${r.pf}</td></tr>`).join("")}</table>`;
 }
 let TV=null;
 function renderTV(){const o=$("tv");if(!TV){o.hidden=true;return}o.hidden=false;
@@ -342,7 +346,7 @@ function search(){
   if(!ns.length){out.innerHTML=`<div class="hit">No hay coincidencias.</div>`;return}
   const ms=zoneMatches();const {M}=cup();
   out.innerHTML=ns.map(n=>{const z=valid();
-    const mine=ms.filter(m=>m.a===n||m.b===n).map(m=>`Fecha ${m.f+1} (mesa ${m.mesa}) contra ${tname(m.a===n?m.b:m.a)}${done(m.id)?(winner(m)===n?" · ganó":" · perdió"):""}`);
+    const mine=ms.filter(m=>m.a===n||m.b===n).map(m=>`Fecha ${m.f+1} (mesa ${m.mesa}) contra ${tname(m.a===n?m.b:m.a)}${done(m.id)?(winner(m)===n?" · ganó":" · perdió"):""}`);if(z){const lf=LIB.findIndex(i=>S.zonas.L[i]===n);if(lf>=0)mine.splice(lf,0,`Fecha ${lf+1}: libre`)}
     const ko=Object.values(M).filter(m=>m.a===n||m.b===n).map(m=>`${m.id.slice(1)} (mesa ${m.mesa})`);
     return `<div class="hit"><b>${tname(n)}</b>: ${esc(E[n].join(" · "))}<br>${z?`${esc(mine.join(" · "))}${ko.length?"<br>Copa: "+esc(ko.join(" · ")):""}`:"Fixture sin sortear todavía."}</div>`}).join("");
 }
