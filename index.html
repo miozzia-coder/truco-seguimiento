@@ -118,6 +118,16 @@ h2{font-size:26px;line-height:1.1;margin:26px 0 12px;font-weight:800}
 #tv .tvb2 svg{max-height:100%;max-width:100%;height:100%}
 #tv .bk .bh{fill:#222}
 .tvt{width:100%;height:100%;font-size:2.35vh;border-collapse:collapse}
+.tvm{width:100%;height:100%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr);gap:1vh .8vw}
+.tvm div{border:1px solid #444;display:flex;align-items:center;justify-content:space-between;padding:0 1.2vw;gap:1vw}
+.tvm .e{font-size:3.4vh;font-weight:800;white-space:nowrap}
+.tvm .m{text-align:right;line-height:1.15}
+.tvm .m b{display:block;font-size:3.6vh;color:#F4AF14;white-space:nowrap}
+.tvm .m small{font-size:1.7vh;color:#bdbdbd;white-space:nowrap}
+.tvm .lb{border-color:#F4AF14}
+.tvm .lb .m b{color:#fff}
+#tv .tvf{display:flex;gap:.5vw;justify-content:flex-end;margin:0 0 .8vh}
+#tv .tvf .btn.on{opacity:1;background:#F4AF14;border-color:#F4AF14;color:#000}
 .tvt th{font-size:1.7vh;background:#F4AF14;color:#000;padding:.5vh .6vw}
 .tvt td{padding:0 .6vw;border-bottom:1px solid #444;color:#fff;height:calc((100vh - 16vh)/24)}
 .tvt td.pl{color:#bdbdbd;font-size:1.9vh}
@@ -258,7 +268,7 @@ function renderZ(){
   if(!valid()){v.innerHTML=`<h2>Sorteo del fixture</h2>${S.zonas?'<p class="warn" style="display:inline-block;font-size:14px;padding:4px 8px">El sorteo guardado es de 22 equipos. Hay que sortear de nuevo con los 23.</p>':""}<p>El sorteo arma las 3 fechas con los 23 equipos: en cada fecha juegan 22 a la vez, uno queda libre y nadie repite rival.</p>${KEY?'<button class="btn y" id="draw">Sortear fixture</button>':'<p class="small">Para sortear, ingresá la clave de la organización arriba.</p>'}`;return;}
   const anyRes=Object.keys(S.res).length>0;const ms=zoneMatches();
   const f=selF??curF();
-  let h=`<h2>Fechas</h2><div class="chips" role="tablist">${[0,1,2].map(i=>{const fm=ms.filter(m=>m.f===i);const ok=fm.every(m=>done(m.id));return `<button class="chip ${i===f?"on":""}" data-f="${i}" role="tab" aria-selected="${i===f}">Fecha ${i+1}<small>${ok?"lista":"&nbsp;"}</small></button>`}).join("")}</div>`;
+  let h=`<h2>Fechas</h2><button class="btn y tvb" data-tv="mesas">▶ Mesas por equipo en la tele</button><div class="chips" role="tablist">${[0,1,2].map(i=>{const fm=ms.filter(m=>m.f===i);const ok=fm.every(m=>done(m.id));return `<button class="chip ${i===f?"on":""}" data-f="${i}" role="tab" aria-selected="${i===f}">Fecha ${i+1}<small>${ok?"lista":"&nbsp;"}</small></button>`}).join("")}</div>`;
   const fm=ms.filter(m=>m.f===f);const nd=fm.filter(m=>done(m.id)).length;
   h+=`<div class="fecha"><p><span>Fecha ${f+1}</span><span>${nd}/${fm.length} cargados</span></p>`;
   h+=fm.map(m=>{const r=R(m.id);const tie=r&&Number.isInteger(r.a)&&r.a===r.b;const w=winner(m);
@@ -322,14 +332,21 @@ function tvTable(){
   const tb=table();const zd=zoneDone();
   return `<table class="tvt"><tr><th>#</th><th style="text-align:start">Equipo</th><th style="text-align:start">Jugadores</th><th>PJ</th><th>PG</th><th>PP</th><th>% G</th><th>Dif</th><th>PF</th></tr>${tb.map((r,i)=>`<tr class="${i<8?"q":""} ${i===7?"cut":""} ${zd&&i>=8?"out":""}"><td>${i+1}</td><td class="n"><b>Equipo ${r.n}</b></td><td class="n pl">${esc(players(r.n))}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td>${pct(r)}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td><td>${r.pf}</td></tr>`).join("")}</table>`;
 }
-let TV=null;
+let TV=null,TVF=null;
+function tvMesas(){
+  if(!valid())return `<p style="font-size:3vh">Primero hay que sortear el fixture.</p>`;
+  const f=TVF??curF();const fm=zoneMatches().filter(m=>m.f===f);const lib=S.zonas.L[LIB[f]];
+  const cells=[];for(let n=1;n<=NT;n++){const m=fm.find(x=>x.a===n||x.b===n);
+    cells.push(m?`<div><span class="e">Equipo ${n}</span><span class="m"><b>Mesa ${m.mesa}</b><small>contra Equipo ${m.a===n?m.b:m.a}</small></span></div>`:`<div class="lb"><span class="e">Equipo ${n}</span><span class="m"><b>Libre</b><small>no juega esta fecha</small></span></div>`)}
+  return `<div class="tvm">${cells.join("")}</div>`;
+}
 function renderTV(){const o=$("tv");if(!TV){o.hidden=true;return}o.hidden=false;
   const ms=zoneMatches();const nd=ms.filter(m=>done(m.id)).length;
-  o.innerHTML=`<div class="tvh"><div><p class="vol">▶ TORNEO DE TRUCO · IMS 2026</p><h1>${TV==="tabla"?'Tabla <span>general</span>':'Camino al <span>campeón</span>'}</h1></div><div class="tvr"><p>${TV==="tabla"?(zoneDone()?"Fechas terminadas · pasan los 8 primeros":`${nd}/33 partidos jugados · pasan los 8 primeros`):"Se actualiza en vivo"}</p><button class="btn" id="tvx">Salir</button></div></div><div class="tvb2">${TV==="tabla"?tvTable():bracketSVG()}</div>`;}
-function openTV(k){TV=k;renderTV();const o=$("tv");try{if(o.requestFullscreen)o.requestFullscreen().catch(()=>{})}catch(e){}history.replaceState(null,"","#tv-"+k)}
+  o.innerHTML=`<div class="tvh"><div><p class="vol">▶ TORNEO DE TRUCO · IMS 2026</p><h1>${TV==="tabla"?'Tabla <span>general</span>':TV==="mesas"?`Mesas · <span>Fecha ${(TVF??curF())+1}</span>`:'Camino al <span>campeón</span>'}</h1></div><div class="tvr">${TV==="mesas"?`<div class="tvf">${[0,1,2].map(i=>`<button class="btn ${i===(TVF??curF())?"on":""}" data-tvf="${i}">Fecha ${i+1}</button>`).join("")}</div>`:""}<p>${TV==="mesas"?"Cada equipo busca su número y va a esa mesa":TV==="tabla"?(zoneDone()?"Fechas terminadas · pasan los 8 primeros":`${nd}/33 partidos jugados · pasan los 8 primeros`):"Se actualiza en vivo"}</p><button class="btn" id="tvx">Salir</button></div></div><div class="tvb2">${TV==="tabla"?tvTable():TV==="mesas"?tvMesas():bracketSVG()}</div>`;}
+function openTV(k){TV=k;TVF=null;renderTV();const o=$("tv");try{if(o.requestFullscreen)o.requestFullscreen().catch(()=>{})}catch(e){}history.replaceState(null,"","#tv-"+k)}
 function closeTV(){TV=null;renderTV();try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}history.replaceState(null,"",location.pathname+location.search+"#"+(lastTab||"zonas"));route()}
 let lastTab="zonas";
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tv]");if(b){openTV(b.dataset.tv);return}if(e.target.id==="tvx")closeTV()});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tv]");if(b){openTV(b.dataset.tv);return}const bf=e.target.closest&&e.target.closest("[data-tvf]");if(bf){const i=+bf.dataset.tvf;TVF=i===curF()?null:i;renderTV();return}if(e.target.id==="tvx")closeTV()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&TV&&!document.fullscreenElement)closeTV()});
 function stats(){
   const ms=zoneMatches();$("stZ").textContent=`${ms.filter(m=>done(m.id)).length}/33`;
@@ -350,7 +367,7 @@ function search(){
     const ko=Object.values(M).filter(m=>m.a===n||m.b===n).map(m=>`${m.id.slice(1)} (mesa ${m.mesa})`);
     return `<div class="hit"><b>${tname(n)}</b>: ${esc(E[n].join(" · "))}<br>${z?`${esc(mine.join(" · "))}${ko.length?"<br>Copa: "+esc(ko.join(" · ")):""}`:"Fixture sin sortear todavía."}</div>`}).join("");
 }
-function route(){const h0=(location.hash||"#zonas").slice(1);if(h0.startsWith("tv-")){TV=h0.slice(3)==="tabla"?"tabla":"cuadro";renderTV();return}const h=h0;lastTab=h;const m={zonas:"vz",tablas:"vt",cuadro:"vc",cronograma:"vk",reglas:"vr"};const k=m[h]?h:"zonas";
+function route(){const h0=(location.hash||"#zonas").slice(1);if(h0.startsWith("tv-")){TV=h0.slice(3)==="tabla"?"tabla":h0.slice(3)==="mesas"?"mesas":"cuadro";renderTV();return}const h=h0;lastTab=h;const m={zonas:"vz",tablas:"vt",cuadro:"vc",cronograma:"vk",reglas:"vr"};const k=m[h]?h:"zonas";
   Object.entries(m).forEach(([n,id])=>{$(id).hidden=n!==k});$("tz").classList.toggle("on",k==="zonas");$("tt").classList.toggle("on",k==="tablas");$("tc").classList.toggle("on",k==="cuadro");$("tr").classList.toggle("on",k==="reglas")}
 
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
