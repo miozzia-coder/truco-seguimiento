@@ -131,6 +131,7 @@ h2{font-size:26px;line-height:1.1;margin:26px 0 12px;font-weight:800}
 .tvt th{font-size:1.7vh;background:#F4AF14;color:#000;padding:.5vh .6vw}
 .tvt td{padding:0 .6vw;border-bottom:1px solid #444;color:#fff;height:calc((100vh - 16vh)/24)}
 .tvt td.pl{color:#bdbdbd;font-size:1.9vh}
+.tvt td.ms{color:#F4AF14;font-weight:800;font-size:2.6vh}
 .tvt tr.q td:first-child{box-shadow:inset .6vw 0 0 #F4AF14;font-weight:800}
 .tvt tr.cut td{border-bottom:.4vh solid #F4AF14}
 .tvt tr.out td{color:#777;text-decoration:none}
@@ -278,12 +279,13 @@ function renderZ(){
   const open=v.querySelector("details.zdet")?.open;
   v.innerHTML=h;if(open&&v.querySelector("details.zdet"))v.querySelector("details.zdet").open=true;
 }
+function mesaDe(n){if(zoneDone())return "–";const f=curF();const m=zoneMatches().find(x=>x.f===f&&(x.a===n||x.b===n));return m?String(m.mesa):"Libre"}
 function renderT(){
   const v=$("vt");if(!valid()){v.innerHTML=`<h2>Tabla general</h2><p>Primero hay que sortear el fixture.</p>`;return;}
   const zd=zoneDone();
-  const row=(r,i,q,out)=>`<tr class="${q?"q":""} ${out?"out":""}"><td>${i}</td><td class="n">${tfull(r.n)}${r.tie&&(i===8)?' <span class="tag">Empate: sorteo</span>':""}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td>${pct(r)}</td><td class="hm">${r.pf}</td><td class="hm">${r.pc}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td></tr>`;
-  const head=`<tr><th>#</th><th style="text-align:start">Equipo</th><th>PJ</th><th>PG</th><th>PP</th><th>% G</th><th class="hm">PF</th><th class="hm">PC</th><th>Dif</th></tr>`;
-  v.innerHTML=`<h2>Tabla general</h2><button class="btn y tvb" data-tv="tabla">▶ Pantalla completa para la tele</button><p class="small">${zd?"Fechas terminadas.":"Tabla en vivo: cambia con cada resultado."} Pasan a cuartos los 8 primeros (marcados en amarillo).</p><div class="zcard"><div class="scroll"><table>${head}${table().map((r,i)=>row(r,i+1,i<8,zd&&i>=8)).join("")}</table></div></div>`;
+  const row=(r,i,q,out)=>`<tr class="${q?"q":""} ${out?"out":""}"><td>${i}</td><td class="n">${tfull(r.n)}${r.tie&&(i===8)?' <span class="tag">Empate: sorteo</span>':""}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td>${pct(r)}</td><td class="hm">${r.pf}</td><td class="hm">${r.pc}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td><td><b>${mesaDe(r.n)}</b></td></tr>`;
+  const head=`<tr><th>#</th><th style="text-align:start">Equipo</th><th>PJ</th><th>PG</th><th>PP</th><th>% G</th><th class="hm">PF</th><th class="hm">PC</th><th>Dif</th><th>Mesa</th></tr>`;
+  v.innerHTML=`<h2>Tabla general</h2><button class="btn y tvb" data-tv="tabla">▶ Pantalla completa para la tele</button><p class="small">${zd?"Fechas terminadas.":`Tabla en vivo: cambia con cada resultado. La columna Mesa es la de la fecha ${curF()+1}.`} Pasan a cuartos los 8 primeros (marcados en amarillo).</p><div class="zcard"><div class="scroll"><table>${head}${table().map((r,i)=>row(r,i+1,i<8,zd&&i>=8)).join("")}</table></div></div>`;
 }
 function kmHtml(m,cls=""){
   const lock=!(m.a&&m.b);const w=winner(m);const r=R(m.id);const tie=r&&Number.isInteger(r.a)&&r.a===r.b;
@@ -330,7 +332,7 @@ function bracketSVG(){
 function tvTable(){
   if(!valid())return `<p style="font-size:3vh">Primero hay que sortear el fixture.</p>`;
   const tb=table();const zd=zoneDone();
-  return `<table class="tvt"><tr><th>#</th><th style="text-align:start">Equipo</th><th style="text-align:start">Jugadores</th><th>PJ</th><th>PG</th><th>PP</th><th>% G</th><th>Dif</th><th>PF</th></tr>${tb.map((r,i)=>`<tr class="${i<8?"q":""} ${i===7?"cut":""} ${zd&&i>=8?"out":""}"><td>${i+1}</td><td class="n"><b>Equipo ${r.n}</b></td><td class="n pl">${esc(players(r.n))}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td>${pct(r)}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td><td>${r.pf}</td></tr>`).join("")}</table>`;
+  return `<table class="tvt"><tr><th>#</th><th style="text-align:start">Equipo</th><th style="text-align:start">Jugadores</th><th>PJ</th><th>PG</th><th>PP</th><th>% G</th><th>Dif</th><th>PF</th><th>Mesa</th></tr>${tb.map((r,i)=>`<tr class="${i<8?"q":""} ${i===7?"cut":""} ${zd&&i>=8?"out":""}"><td>${i+1}</td><td class="n"><b>Equipo ${r.n}</b></td><td class="n pl">${esc(players(r.n))}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pj-r.pg}</td><td>${pct(r)}</td><td>${r.pf-r.pc>0?"+":""}${r.pf-r.pc}</td><td>${r.pf}</td><td class="ms">${mesaDe(r.n)}</td></tr>`).join("")}</table>`;
 }
 let TV=null,TVF=null;
 function tvMesas(){
@@ -342,7 +344,7 @@ function tvMesas(){
 }
 function renderTV(){const o=$("tv");if(!TV){o.hidden=true;return}o.hidden=false;
   const ms=zoneMatches();const nd=ms.filter(m=>done(m.id)).length;
-  o.innerHTML=`<div class="tvh"><div><p class="vol">▶ TORNEO DE TRUCO · IMS 2026</p><h1>${TV==="tabla"?'Tabla <span>general</span>':TV==="mesas"?`Mesas · <span>Fecha ${(TVF??curF())+1}</span>`:'Camino al <span>campeón</span>'}</h1></div><div class="tvr">${TV==="mesas"?`<div class="tvf">${[0,1,2].map(i=>`<button class="btn ${i===(TVF??curF())?"on":""}" data-tvf="${i}">Fecha ${i+1}</button>`).join("")}</div>`:""}<p>${TV==="mesas"?"Cada equipo busca su número y va a esa mesa":TV==="tabla"?(zoneDone()?"Fechas terminadas · pasan los 8 primeros":`${nd}/33 partidos jugados · pasan los 8 primeros`):"Se actualiza en vivo"}</p><button class="btn" id="tvx">Salir</button></div></div><div class="tvb2">${TV==="tabla"?tvTable():TV==="mesas"?tvMesas():bracketSVG()}</div>`;}
+  o.innerHTML=`<div class="tvh"><div><p class="vol">▶ TORNEO DE TRUCO · IMS 2026</p><h1>${TV==="tabla"?'Tabla <span>general</span>':TV==="mesas"?`Mesas · <span>Fecha ${(TVF??curF())+1}</span>`:'Camino al <span>campeón</span>'}</h1></div><div class="tvr">${TV==="mesas"?`<div class="tvf">${[0,1,2].map(i=>`<button class="btn ${i===(TVF??curF())?"on":""}" data-tvf="${i}">Fecha ${i+1}</button>`).join("")}</div>`:""}<p>${TV==="mesas"?"Cada equipo busca su número y va a esa mesa":TV==="tabla"?(zoneDone()?"Fechas terminadas · pasan los 8 primeros":`Fecha ${curF()+1} · ${nd}/33 partidos jugados · pasan los 8 primeros`):"Se actualiza en vivo"}</p><button class="btn" id="tvx">Salir</button></div></div><div class="tvb2">${TV==="tabla"?tvTable():TV==="mesas"?tvMesas():bracketSVG()}</div>`;}
 function openTV(k){TV=k;TVF=null;renderTV();const o=$("tv");try{if(o.requestFullscreen)o.requestFullscreen().catch(()=>{})}catch(e){}history.replaceState(null,"","#tv-"+k)}
 function closeTV(){TV=null;renderTV();try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}history.replaceState(null,"",location.pathname+location.search+"#"+(lastTab||"zonas"));route()}
 let lastTab="zonas";
